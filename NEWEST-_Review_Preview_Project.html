@@ -1,0 +1,3249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="vitals">
+  <title>Chapter 3 Algebra 1: Review/Preview &amp; Practice Student Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Vitals style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Semantic & focus tokens */
+      --positive: #2e7d4f;
+      --positive-bg: #e8f5ee;
+      --warning: #b86e00;
+      --warning-bg: #fdf4e3;
+      --error-bg: #fceceb;
+      --focus: #0f7c8a;
+
+      /* Type scale (dashboard / structured guide) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.55vw, 1.6rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select { font-family: inherit; }
+
+    /* Top bar & Header */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .site-header {
+      background-color: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .site-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .site-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .nav-link.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .nav-link:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--data-3); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Containers */
+    .guide-section {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-lift);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-xs) 0 0;
+      line-height: 1.6;
+    }
+
+    .chip {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+
+    .chip[data-status="ok"] {
+      background-color: var(--positive-bg);
+      color: var(--secondary);
+    }
+
+    .chip[data-status="alert"] {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .field-input,
+    .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Review/Preview Problem Cards */
+    .problems-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .problem-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .problem-card[data-state="correct"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .problem-card[data-state="wrong"] {
+      border-left-color: var(--error);
+    }
+
+    .problem-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .problem-id-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .problem-badge {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1rem;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .section-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .problem-prompt {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+
+    .problem-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--on-primary-container);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mc-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mc-option:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .mc-option.selected-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .mc-option.selected-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .mc-option.reveal-correct {
+      border-color: var(--tertiary);
+      background-color: var(--positive-bg);
+    }
+
+    .mc-letter {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 0.85rem;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      line-height: 1.5;
+      display: none;
+    }
+    .feedback-banner.visible { display: block; }
+    .feedback-banner.is-correct {
+      background-color: var(--positive-bg);
+      color: var(--secondary);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+    .feedback-banner.is-wrong {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-left: var(--status-bar-width) solid var(--error);
+    }
+
+    .solution-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border-left: var(--status-bar-width) solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+    }
+    .solution-box.visible { display: block; }
+
+    .solution-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      line-height: 1.75;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Topic Reference Tables & Grids */
+    .rule-table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .rule-table th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .rule-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .rule-table tr:last-child td { border-bottom: 0; }
+
+    /* Interactive Lab Panels */
+    .lab-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lab-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .lab-output {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* Algebra Tile Mat Visual */
+    .mat-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      background-color: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .mat-side {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mat-side-label {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .mat-region {
+      padding: var(--space-md);
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      border-bottom: 1px dashed var(--outline);
+    }
+    .mat-region:last-child { border-bottom: 0; }
+    .mat-region.plus-zone { background-color: var(--background); }
+    .mat-region.minus-zone { background-color: var(--surface-container-low); }
+
+    .zone-tag {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .tile-piece {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 4px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1.5px solid var(--on-surface);
+    }
+    .tile-x-pos { background-color: var(--primary-container); color: var(--on-primary-container); min-width: 54px; }
+    .tile-x-neg { background-color: var(--error-bg); color: var(--error); min-width: 54px; border-color: var(--error); }
+    .tile-unit-pos { background-color: var(--positive-bg); color: var(--secondary); min-width: 28px; border-color: var(--tertiary); }
+    .tile-unit-neg { background-color: var(--warning-bg); color: var(--warning); min-width: 28px; border-color: var(--warning); }
+
+    /* Area Model / Generic Rectangle Grid */
+    .rect-grid-wrap {
+      overflow-x: auto;
+      padding: var(--space-sm) 0;
+    }
+
+    .generic-rect-table {
+      border-collapse: separate;
+      border-spacing: 6px;
+      margin: 0 auto;
+    }
+
+    .rect-header-cell {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      text-align: center;
+      min-width: 110px;
+    }
+
+    .rect-cell {
+      background-color: var(--background);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      text-align: center;
+      min-width: 120px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .rect-cell small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Absolute Value Case Split Diagram */
+    .case-split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .case-box {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      line-height: 1.75;
+    }
+
+    .case-box.neg-case {
+      border-top-color: var(--data-3);
+    }
+
+    /* Topic Self-Check Cards Grid */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .practice-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .practice-card[data-state="correct"] { border-left-color: var(--tertiary); }
+    .practice-card[data-state="wrong"] { border-left-color: var(--error); }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1px dashed var(--outline);
+      color: var(--on-surface-variant);
+    }
+
+    .site-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-lg); }
+      .guide-section { padding: var(--space-md); }
+      .mat-board { grid-template-columns: 1fr; }
+      .site-header { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <span class="kicker">Algebra 1 &middot; Chapter 3: Rewriting and Solving</span>
+        <h1 class="site-title">Chapter 3 Review/Preview &amp; Practice Student Guide</h1>
+        <p class="site-lede">
+          Check every Chapter 3 Review/Preview problem from 3-6 through 3-119 with instant feedback and step-by-step solutions, then sharpen your skills with visual topic labs and self-check practice cards.
+        </p>
+        <nav class="top-nav" aria-label="Section navigation">
+          <a class="nav-link active" href="#sec-review" onclick="setActiveNav(this)">Review/Preview Check (3-6–3-119)</a>
+          <a class="nav-link" href="#sec-exponents" onclick="setActiveNav(this)">Exponent Rules</a>
+          <a class="nav-link" href="#sec-tiles" onclick="setActiveNav(this)">Equations &amp; Tile Mat</a>
+          <a class="nav-link" href="#sec-area" onclick="setActiveNav(this)">Area Models &amp; Rectangles</a>
+          <a class="nav-link" href="#sec-abs-literal" onclick="setActiveNav(this)">Absolute Value &amp; Literal Eqs</a>
+          <a class="nav-link" href="#sec-checkpoint3" onclick="setActiveNav(this)">Checkpoint 3 Mastery</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <!-- Progress Summary KPIs -->
+      <section class="kpi-grid" aria-label="Study progress summary">
+        <div class="status-card" data-status="info">
+          <span class="kpi-label">Review/Preview Checked</span>
+          <span class="kpi-value" id="kpi-rp-count">0 / 73</span>
+          <span class="kpi-caption">Problems 3-6 through 3-119</span>
+        </div>
+        <div class="status-card" data-status="ok">
+          <span class="kpi-label">First-Try &amp; Current Accuracy</span>
+          <span class="kpi-value" id="kpi-accuracy">0%</span>
+          <span class="kpi-caption" id="kpi-accuracy-sub">Answer any question to track score</span>
+        </div>
+        <div class="status-card" data-status="ok">
+          <span class="kpi-label">Topic Practice Cards</span>
+          <span class="kpi-value" id="kpi-topic-count">0 / 15</span>
+          <span class="kpi-caption">Hands-on mastery checks across 5 topics</span>
+        </div>
+        <div class="status-card" data-status="warn">
+          <span class="kpi-label">Study Controls</span>
+          <div class="card-actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset-progress" onclick="handleResetProgress(this)">Reset All Progress</button>
+          </div>
+          <span class="kpi-caption" id="reset-hint">Progress saves automatically in your notebook.</span>
+        </div>
+      </section>
+
+      <!-- SECTION 1: REVIEW / PREVIEW CHECK -->
+      <section id="sec-review" class="guide-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Section 1: Review/Preview Check (3-6 to 3-119)</h2>
+            <p class="section-lede">
+              Listed in strict numerical order across all twelve Chapter 3 lessons (3.1.1 through 3.3.4). Select an answer choice to get immediate feedback and reveal the full step-by-step mathematical breakdown.
+            </p>
+          </div>
+          <span class="chip" id="rp-showing-chip">Showing 73 of 73 problems</span>
+        </div>
+
+        <div class="filter-bar">
+          <div class="field-group">
+            <label class="field-label" for="filter-lesson">Filter by Lesson Section</label>
+            <select class="field-select" id="filter-lesson" onchange="applyReviewFilters()">
+              <option value="all">All Lessons (3.1.1 – 3.3.4)</option>
+              <option value="3.1.1">3.1.1 — Rewriting Expressions (3-6 to 3-11)</option>
+              <option value="3.1.2">3.1.2 — Negative &amp; Zero Exponents (3-18 to 3-24)</option>
+              <option value="3.2.1">3.2.1 — Algebra Tiles &amp; Like Terms (3-30 to 3-35)</option>
+              <option value="3.2.2">3.2.2 — Equation Mat &amp; Intercepts (3-39 to 3-44)</option>
+              <option value="3.2.3">3.2.3 — Combining Polynomials (3-47 to 3-52)</option>
+              <option value="3.2.4">3.2.4 — Rectangles &amp; Proportions (3-55 to 3-60)</option>
+              <option value="3.2.5">3.2.5 — Rewriting a Product (3-65 to 3-70)</option>
+              <option value="3.2.6">3.2.6 — Generalizing Multiplication (3-77 to 3-82)</option>
+              <option value="3.3.1">3.3.1 — Products &amp; Absolute Value (3-87 to 3-92)</option>
+              <option value="3.3.2">3.3.2 — Solving for y = mx + b (3-97 to 3-102)</option>
+              <option value="3.3.3">3.3.3 — Solving for a Variable (3-107 to 3-112)</option>
+              <option value="3.3.4">3.3.4 — Equation Mastery &amp; Checkpoint 3 (3-114 to 3-119)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="filter-status">Filter by Status</label>
+            <select class="field-select" id="filter-status" onchange="applyReviewFilters()">
+              <option value="all">All Problems</option>
+              <option value="unanswered">Unanswered Only</option>
+              <option value="correct">Correct Only</option>
+              <option value="wrong">Needs Review (Incorrect)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="search-problem">Jump to Problem #</label>
+            <input class="field-input" id="search-problem" type="text" placeholder="e.g. 3-19 or 107" oninput="applyReviewFilters()">
+          </div>
+          <div class="field-group">
+            <button type="button" class="btn btn-secondary" onclick="clearReviewFilters()">Show All 73</button>
+          </div>
+        </div>
+
+        <div id="problems-container" class="problems-list"></div>
+      </section>
+
+      <!-- SECTION 2: EXPONENT RULES -->
+      <section id="sec-exponents" class="guide-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Exponent Rules Mastery</h2>
+            <p class="section-lede">
+              Every exponent law works because exponents count repeated multiplication. Always handle coefficients separately from variable powers, and keep bases identical when adding or subtracting exponents.
+            </p>
+          </div>
+          <span class="chip">Lessons 3.1.1 – 3.1.2</span>
+        </div>
+
+        <div class="rule-table-wrap">
+          <table class="rule-table">
+            <thead>
+              <tr>
+                <th>Law</th>
+                <th>Algebraic Rule</th>
+                <th>Worked Example</th>
+                <th>Common Trap to Avoid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Product Rule</strong></td>
+                <td>$x^a \cdot x^b = x^{a+b}$</td>
+                <td>$4x^3 \cdot 7x^2 = 28x^{3+2} = 28x^5$</td>
+                <td>Multiply coefficients ($4\cdot 7 = 28$), add exponents ($3+2$). Never multiply exponents here.</td>
+              </tr>
+              <tr>
+                <td><strong>Quotient Rule</strong></td>
+                <td>$\dfrac{x^a}{x^b} = x^{a-b}$ ($x \neq 0$)</td>
+                <td>$\dfrac{h^9}{h^{11}} = h^{9-11} = h^{-2} = \dfrac{1}{h^2}$</td>
+                <td>Do not divide exponents ($150/50 \neq 3$). Subtract bottom exponent from top exponent.</td>
+              </tr>
+              <tr>
+                <td><strong>Power of a Product</strong></td>
+                <td>$(cx^a)^b = c^b x^{a\cdot b}$</td>
+                <td>$(3k^5)^2 = 3^2 k^{5\cdot 2} = 9k^{10}$</td>
+                <td>Remember to raise the number coefficient ($3^2 = 9$) to the outer power too!</td>
+              </tr>
+              <tr>
+                <td><strong>Zero Exponent</strong></td>
+                <td>$x^0 = 1$ ($x \neq 0$)</td>
+                <td>$526.12^0 = 1$ and $\frac{3}{8}x^0 = \frac{3}{8}(1) = \frac{3}{8}$</td>
+                <td>Only the factor with exponent $0$ becomes $1$. A coefficient in front stays as it is.</td>
+              </tr>
+              <tr>
+                <td><strong>Negative Exponent</strong></td>
+                <td>$x^{-n} = \dfrac{1}{x^n}$ and $\dfrac{1}{x^{-n}} = x^n$</td>
+                <td>$(2x^{-1})^3 = 2^3 x^{-3} = \dfrac{8}{x^3}$</td>
+                <td>A negative exponent moves the base across the fraction bar—it does not make the number negative.</td>
+              </tr>
+              <tr>
+                <td><strong>Fractional Exponent</strong></td>
+                <td>$x^{\frac{a}{b}} = (\sqrt[b]{x})^a$</td>
+                <td>$(5^{\frac{2}{3}})^3 = 5^{\frac{2}{3}\cdot 3} = 5^2 = 25$</td>
+                <td>Add fractional exponents with common denominators: $8x^{\frac{11}{2}}\cdot 2x^{\frac{5}{2}} = 16x^{\frac{16}{2}} = 16x^8$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab-panel">
+          <h3 class="lab-title">Interactive Exponent Rule Sandbox</h3>
+          <div class="lab-controls">
+            <div class="field-group">
+              <label class="field-label" for="exp-mode">Select Rule</label>
+              <select class="field-select" id="exp-mode" onchange="updateExponentLab()">
+                <option value="product">Product Rule: xᵃ · xᵇ</option>
+                <option value="quotient">Quotient Rule: xᵃ / xᵇ</option>
+                <option value="power">Power of a Power: (c·xᵃ)ᵇ</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="exp-c">Coefficient c</label>
+              <input class="field-input" id="exp-c" type="number" value="3" min="-9" max="9" oninput="updateExponentLab()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="exp-a">First Exponent (a)</label>
+              <input class="field-input" id="exp-a" type="number" value="4" min="-6" max="12" oninput="updateExponentLab()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="exp-b">Second Exponent (b)</label>
+              <input class="field-input" id="exp-b" type="number" value="2" min="-6" max="12" oninput="updateExponentLab()">
+            </div>
+          </div>
+          <div class="lab-output" id="exp-lab-output"></div>
+        </div>
+
+        <div class="practice-grid" id="practice-exponents"></div>
+      </section>
+
+      <!-- SECTION 3: LINEAR EQUATIONS & ALGEBRA TILE MAT MOVES -->
+      <section id="sec-tiles" class="guide-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Linear Equations &amp; Algebra Tile Mat Moves</h2>
+            <p class="section-lede">
+              An Equation Mat separates the Left Expression and Right Expression into a top <strong>+</strong> region and bottom <strong>&minus;</strong> region. Every legal tile move keeps both sides balanced.
+            </p>
+          </div>
+          <span class="chip">Lessons 3.2.1 – 3.2.2</span>
+        </div>
+
+        <div class="lab-panel">
+          <h3 class="lab-title">Interactive Equation Mat Step-Through: Solve $3 + 2x - (x + 1) = 3x - 6$</h3>
+          <p class="section-lede">Step through each legal move to watch tiles flip from the subtraction zone, cancel zero pairs, and isolate $x$.</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-ghost" onclick="stepTileMat(-1)">&larr; Previous Move</button>
+            <button type="button" class="btn btn-primary" onclick="stepTileMat(1)">Next Legal Move &rarr;</button>
+            <span class="chip" id="tile-step-chip">Step 1 of 5</span>
+          </div>
+          <div class="mat-board" id="tile-mat-board"></div>
+          <div class="lab-output" id="tile-mat-explanation"></div>
+        </div>
+
+        <div class="practice-grid" id="practice-tiles"></div>
+      </section>
+
+      <!-- SECTION 4: AREA MODELS & GENERIC RECTANGLES -->
+      <section id="sec-area" class="guide-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Area Models &amp; Generic Rectangles (2&times;2 and 2&times;3)</h2>
+            <p class="section-lede">
+              A generic rectangle turns polynomial multiplication into finding the area of smaller rectangles: <strong>Area as a Product = Area as a Sum</strong>. Combine diagonal like terms to write the final polynomial.
+            </p>
+          </div>
+          <span class="chip">Lessons 3.2.4 – 3.3.3</span>
+        </div>
+
+        <div class="lab-panel">
+          <h3 class="lab-title">Visual Generic Rectangle Explorer</h3>
+          <div class="lab-controls">
+            <div class="field-group">
+              <label class="field-label" for="rect-preset">Choose Model Preset</label>
+              <select class="field-select" id="rect-preset" onchange="loadRectPreset()">
+                <option value="2x2_a">2&times;2: (2x + 5)(x + 6) — Problem 3-77a</option>
+                <option value="2x2_b">2&times;2: (x + 4)(3x &minus; 2) — Problem 3-118d</option>
+                <option value="2x2_c">2&times;2: (2x + 3)(x + 5) — Problem 3-109b</option>
+                <option value="2x3_a">2&times;3: (x&sup2; &minus; 2)(x&sup2; + 3x + 5) — Problem 3-87c</option>
+                <option value="2x3_b">2&times;3: (y &minus; 4)(3x + 5y &minus; 2) — Problem 3-111d</option>
+              </select>
+            </div>
+          </div>
+          <div class="rect-grid-wrap" id="rect-visual-grid"></div>
+          <div class="lab-output" id="rect-summary-output"></div>
+        </div>
+
+        <div class="practice-grid" id="practice-area"></div>
+      </section>
+
+      <!-- SECTION 5: ABSOLUTE VALUE & LITERAL EQUATIONS -->
+      <section id="sec-abs-literal" class="guide-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Absolute Value Case Splits &amp; Literal Equations</h2>
+            <p class="section-lede">
+              Solve absolute value equations by "looking inside" for both positive and negative cases. For literal equations, undo operations in reverse order to isolate the target variable (such as rewriting $Ax + By = C$ into $y = mx + b$).
+            </p>
+          </div>
+          <span class="chip">Lessons 3.3.1 – 3.3.4</span>
+        </div>
+
+        <div class="case-split-grid">
+          <div class="case-box">
+            <h3 class="lab-title">Absolute Value Case-Split Blueprint</h3>
+            <p>Example: Solve $|5 - 2x| = 19$</p>
+            <ol class="step-list">
+              <li><strong>Check the right side first:</strong> $19 \ge 0$, so solutions exist. (If $|A| = \text{negative}$, stop immediately: <strong>No Solution</strong>.)</li>
+              <li><strong>Positive inside case:</strong> $5 - 2x = 19 \implies -2x = 14 \implies x = -7$.</li>
+              <li><strong>Negative inside case:</strong> $-(5 - 2x) = 19 \implies -5 + 2x = 19 \implies 2x = 24 \implies x = 12$.</li>
+            </ol>
+          </div>
+          <div class="case-box neg-case">
+            <h3 class="lab-title">Literal Equation Isolation Blueprint</h3>
+            <p>Example: Solve $3x - 2y = 18$ for $y$ ($y = mx + b$ form)</p>
+            <ol class="step-list">
+              <li><strong>Move the $x$-term:</strong> Subtract $3x$ from both sides: $-2y = -3x + 18$.</li>
+              <li><strong>Divide every term by $-2$:</strong> $y = \dfrac{-3x}{-2} + \dfrac{18}{-2}$.</li>
+              <li><strong>Simplify:</strong> $y = \dfrac{3}{2}x - 9$ (slope $m = \frac{3}{2}$, y-intercept $(0,-9)$).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <h3 class="lab-title">Interactive Absolute Value Case Splitter: $|ax + b| = c$</h3>
+          <div class="lab-controls">
+            <div class="field-group">
+              <label class="field-label" for="abs-a">Coefficient a</label>
+              <input class="field-input" id="abs-a" type="number" value="3" oninput="updateAbsLab()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="abs-b">Constant b</label>
+              <input class="field-input" id="abs-b" type="number" value="9" oninput="updateAbsLab()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="abs-c">Target Value c</label>
+              <input class="field-input" id="abs-c" type="number" value="39" oninput="updateAbsLab()">
+            </div>
+          </div>
+          <div class="lab-output" id="abs-lab-output"></div>
+        </div>
+
+        <div class="practice-grid" id="practice-abs"></div>
+      </section>
+
+      <!-- SECTION 6: CHECKPOINT 3 MASTERY -->
+      <section id="sec-checkpoint3" class="guide-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Checkpoint 3 Mastery: Signed Rational Number Operations</h2>
+            <p class="section-lede">
+              Master adding, subtracting, multiplying, and dividing signed fractions and mixed numbers without a calculator. Always convert mixed numbers to improper fractions before multiplying or dividing!
+            </p>
+          </div>
+          <span class="chip" data-status="ok">Checkpoint 3</span>
+        </div>
+
+        <div class="rule-table-wrap">
+          <table class="rule-table">
+            <thead>
+              <tr>
+                <th>Operation</th>
+                <th>Key Strategy</th>
+                <th>Worked Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Adding Signed Fractions</strong></td>
+                <td>Find a common denominator, keep denominators fixed, and combine signed numerators.</td>
+                <td>$-\dfrac{2}{3} + \left(-\dfrac{1}{8}\right) = -\dfrac{16}{24} - \dfrac{3}{24} = -\dfrac{19}{24}$</td>
+              </tr>
+              <tr>
+                <td><strong>Subtracting Mixed Numbers</strong></td>
+                <td>Rewrite subtracting a negative as adding a positive: $a - (-b) = a + b$.</td>
+                <td>$3\dfrac{1}{2} - \left(-1\dfrac{1}{3}\right) = 3\dfrac{3}{6} + 1\dfrac{2}{6} = 4\dfrac{5}{6}$</td>
+              </tr>
+              <tr>
+                <td><strong>Multiplying Mixed Numbers</strong></td>
+                <td>Convert to improper fractions, cross-cancel common factors, and track sign rules.</td>
+                <td>$\left(-4\dfrac{1}{5}\right)\left(-\dfrac{1}{3}\right) = \left(-\dfrac{21}{5}\right)\left(-\dfrac{1}{3}\right) = +\dfrac{7}{5} = 1\dfrac{2}{5}$</td>
+              </tr>
+              <tr>
+                <td><strong>Dividing Rational Numbers</strong></td>
+                <td>Convert to improper fractions, then multiply by the reciprocal (Keep-Change-Flip).</td>
+                <td>$\left(-2\dfrac{2}{3}\right) \div \left(-1\dfrac{1}{6}\right) = \left(-\dfrac{8}{3}\right)\cdot\left(-\dfrac{6}{7}\right) = \dfrac{16}{7} = 2\dfrac{2}{7}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="practice-grid" id="practice-cp3"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Source material: Core Connections Algebra 1, Chapter 3: Rewriting and Solving (Review/Preview 3-6 through 3-119 and Checkpoint 3).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. ALL 73 CHAPTER 3 REVIEW/PREVIEW PROBLEMS (3-6 THROUGH 3-119 IN ORDER)
+    // =========================================================================
+    const REVIEW_PROBLEMS = [
+      {
+        id: `3-6`, sec: `3.1.1`,
+        prompt: `Rewrite each expression using exponent properties (variables $\\neq 0$): (a) $\\frac{h^9}{h^{11}}$, (b) $x^3\\cdot x^4$, (c) $(3k^5)^2$, (d) $n^7\\cdot n$, (e) $\\frac{16x^4y^3}{2x^4}$, (f) $4xy^3\\cdot 7x^2y^3$.`,
+        question: `Which choice correctly gives the simplified forms of (c) $(3k^5)^2$ and (f) $4xy^3\\cdot 7x^2y^3$?`,
+        options: [
+          `$6k^7$ and $11x^3y^6$`,
+          `$9k^{10}$ and $28x^3y^6$`,
+          `$3k^{10}$ and $28x^2y^9$`,
+          `$9k^7$ and $28x^3y^9$`
+        ],
+        ans: 1,
+        steps: [
+          `Part (a): $\\frac{h^9}{h^{11}} = h^{9-11} = h^{-2} = \\frac{1}{h^2}$.`,
+          `Part (b): $x^3 \\cdot x^4 = x^{3+4} = x^7$.`,
+          `Part (c): $(3k^5)^2 = 3^2 \\cdot (k^5)^2 = 9k^{10}$.`,
+          `Part (d): $n^7 \\cdot n^1 = n^{7+1} = n^8$.`,
+          `Part (e): $\\frac{16x^4y^3}{2x^4} = 8x^{4-4}y^3 = 8y^3$.`,
+          `Part (f): $(4\\cdot 7)(x^{1+2})(y^{3+3}) = 28x^3y^6$.`
+        ]
+      },
+      {
+        id: `3-7`, sec: `3.1.1`,
+        prompt: `Evaluate the student predictions: (a) $\\frac{x^{150}}{x^{50}} \\to x^3$, (b) $y^{20}\\cdot y^{41} \\to x^{61}$, (c) $(2m^2n^{15})^3 \\to 2m^6n^{45}$.`,
+        question: `Which statement is true about the three student predictions?`,
+        options: [
+          `Only (a) is correct.`,
+          `Only (b) and (c) are correct.`,
+          `All three predictions are incorrect.`,
+          `All three predictions are correct.`
+        ],
+        ans: 2,
+        steps: [
+          `Part (a) is incorrect: divide powers with the same base by subtracting exponents ($x^{150-50} = x^{100}$, not $x^3$).`,
+          `Part (b) is incorrect: the base stays $y$, so $y^{20}\\cdot y^{41} = y^{61}$, not $x^{61}$.`,
+          `Part (c) is incorrect: the coefficient $2$ must also be cubed ($2^3 = 8$), giving $8m^6n^{45}$.`
+        ]
+      },
+      {
+        id: `3-8`, sec: `3.1.1`,
+        prompt: `Use slope and y-intercept to graph $y = -\\frac{1}{2}x + 3$.`,
+        question: `What are the y-intercept and x-intercept of the line $y = -\\frac{1}{2}x + 3$?`,
+        options: [
+          `y-intercept $(0, 3)$ and x-intercept $(6, 0)$`,
+          `y-intercept $(3, 0)$ and x-intercept $(0, 6)$`,
+          `y-intercept $(0, -\\frac{1}{2})$ and x-intercept $(3, 0)$`,
+          `y-intercept $(0, 3)$ and x-intercept $(-6, 0)$`
+        ],
+        ans: 0,
+        steps: [
+          `Compare with $y = mx + b$: slope $m = -\\frac{1}{2}$ and y-intercept $b = 3$, giving $(0, 3)$.`,
+          `From $(0, 3)$, move down $1$ unit and right $2$ units repeatedly: $(2, 2)$, $(4, 1)$, $(6, 0)$.`,
+          `Check x-intercept: set $y=0 \\implies 0 = -\\frac{1}{2}x + 3 \\implies x = 6$, so $(6, 0)$.`
+        ]
+      },
+      {
+        id: `3-9`, sec: `3.1.1`,
+        prompt: `Sam currently has $\\$150$ in a savings account and will save $\\$10$ per week.`,
+        question: `If $w$ represents the number of weeks, which expression represents Sam's total savings?`,
+        options: [
+          `$150w + 10$`,
+          `$150 + 10w$`,
+          `$160w$`,
+          `$150 - 10w$`
+        ],
+        ans: 1,
+        steps: [
+          `Define variable: let $w$ = number of weeks Sam saves.`,
+          `Starting amount is $\\$150$ (constant) plus $\\$10$ added each week ($10w$).`,
+          `Expression: $150 + 10w$.`
+        ]
+      },
+      {
+        id: `3-10`, sec: `3.1.1`,
+        prompt: `Find $f(-3)$ for: (a) $f(x)=-2x+3$, (b) $f(x)=-|1-x|$, (c) $f(x)=\\sqrt[3]{9x}+2$, (d) $f(x)=\\frac{1}{2}x+2$.`,
+        question: `What are the values of $f(-3)$ for parts (b) and (c)?`,
+        options: [
+          `(b) $4$ and (c) $5$`,
+          `(b) $-4$ and (c) $-1$`,
+          `(b) $-2$ and (c) $-1$`,
+          `(b) $-4$ and (c) $-5$`
+        ],
+        ans: 1,
+        steps: [
+          `Part (a): $f(-3) = -2(-3) + 3 = 6 + 3 = 9$.`,
+          `Part (b): $f(-3) = -|1 - (-3)| = -|4| = -4$.`,
+          `Part (c): $f(-3) = \\sqrt[3]{9(-3)} + 2 = \\sqrt[3]{-27} + 2 = -3 + 2 = -1$.`,
+          `Part (d): $f(-3) = \\frac{1}{2}(-3) + 2 = -1.5 + 2 = 0.5 = \\frac{1}{2}$.`
+        ]
+      },
+      {
+        id: `3-11`, sec: `3.1.1`,
+        prompt: `Evaluate: (a) $-\\frac{1}{2} + (-\\frac{1}{5})$, (b) $-\\frac{2}{3} - 2$, (c) $(-1\\frac{2}{3})(-2)$, (d) $-2 \\div \\frac{2}{3}$.`,
+        question: `What is the value of part (c) $(-1\\frac{2}{3})(-2)$ and part (d) $-2 \\div \\frac{2}{3}$?`,
+        options: [
+          `(c) $-3\\frac{1}{3}$ and (d) $-\\frac{4}{3}$`,
+          `(c) $3\\frac{1}{3}$ and (d) $-3$`,
+          `(c) $2\\frac{4}{3}$ and (d) $3$`,
+          `(c) $3\\frac{1}{3}$ and (d) $-\\frac{1}{3}$`
+        ],
+        ans: 1,
+        steps: [
+          `Part (a): $-\\frac{5}{10} - \\frac{2}{10} = -\\frac{7}{10}$.`,
+          `Part (b): $-\\frac{2}{3} - \\frac{6}{3} = -\\frac{8}{3} = -2\\frac{2}{3}$.`,
+          `Part (c): $(-\\frac{5}{3})(-2) = \\frac{10}{3} = 3\\frac{1}{3}$.`,
+          `Part (d): $-2 \\cdot \\frac{3}{2} = -3$.`
+        ]
+      },
+      {
+        id: `3-18`, sec: `3.1.2`,
+        prompt: `Zariaya's parent wears a shirt that says: "Zariaya is number $526.12^0$!"`,
+        question: `What does the shirt actually say about Zariaya?`,
+        options: [
+          `Zariaya is number $0$.`,
+          `Zariaya is number $526.12$.`,
+          `Zariaya is number $1$.`,
+          `Zariaya is number $\\frac{1}{526.12}$.`
+        ],
+        ans: 2,
+        steps: [
+          `By the Zero Exponent Rule, any nonzero number raised to the $0$ power equals $1$.`,
+          `Since $526.12^0 = 1$, the shirt says "Zariaya is number $1$!"`
+        ]
+      },
+      {
+        id: `3-19`, sec: `3.1.2`,
+        prompt: `Identify all expressions equivalent to $16x^8$: (a) $(16x^{1/4})^{32}$, (b) $8x^{11/2}\\cdot 2x^{5/2}$, (c) $(2x^2)^4$, (d) $(4x^4)^2$, (e) $(2x^4)^4$, (f) $(\\frac{1}{16}x^{-8})^{-1}$.`,
+        question: `Which list contains ALL expressions equivalent to $16x^8$?`,
+        options: [
+          `(b), (c), and (d) only`,
+          `(b), (c), (d), and (f)`,
+          `(a), (c), (d), and (f)`,
+          `(c), (d), (e), and (f)`
+        ],
+        ans: 1,
+        steps: [
+          `(a) $(16x^{1/4})^{32} = 16^{32}x^8 \\neq 16x^8$.`,
+          `(b) $8\\cdot 2 \\cdot x^{11/2 + 5/2} = 16x^{16/2} = 16x^8$ (Equivalent).`,
+          `(c) $2^4 x^{2\\cdot 4} = 16x^8$ (Equivalent).`,
+          `(d) $4^2 x^{4\\cdot 2} = 16x^8$ (Equivalent).`,
+          `(e) $2^4 x^{4\\cdot 4} = 16x^{16} \\neq 16x^8$.`,
+          `(f) $(\\frac{1}{16})^{-1}(x^{-8})^{-1} = 16x^8$ (Equivalent).`
+        ]
+      },
+      {
+        id: `3-20`, sec: `3.1.2`,
+        prompt: `Rewrite without negative or zero exponents: (a) $4^{-1}$, (b) $7^0$, (c) $5^{-2}$, (d) $x^{-2}$.`,
+        question: `Which list matches (a), (b), (c), and (d) in order?`,
+        options: [
+          `$-4, 0, -25, -x^2$`,
+          `$\\frac{1}{4}, 1, \\frac{1}{25}, \\frac{1}{x^2}$`,
+          `$\\frac{1}{4}, 7, \\frac{1}{10}, \\frac{1}{x^2}$`,
+          `$-\\frac{1}{4}, 1, -\\frac{1}{25}, \\frac{1}{x^2}$`
+        ],
+        ans: 1,
+        steps: [
+          `Part (a): $4^{-1} = \\frac{1}{4^1} = \\frac{1}{4}$.`,
+          `Part (b): $7^0 = 1$.`,
+          `Part (c): $5^{-2} = \\frac{1}{5^2} = \\frac{1}{25}$.`,
+          `Part (d): $x^{-2} = \\frac{1}{x^2}$.`
+        ]
+      },
+      {
+        id: `3-21`, sec: `3.1.2`,
+        prompt: `Solve each equation for $x$: (a) $3x-7=2$, (b) $1+2x-x=x-5+x$, (c) $3-2x=2x-5$, (d) $3+2x-(x+1)=3x-6$.`,
+        question: `What are the solutions to (b) and (d)?`,
+        options: [
+          `(b) $x = 6$ and (d) $x = 4$`,
+          `(b) $x = -4$ and (d) $x = 2$`,
+          `(b) $x = 6$ and (d) $x = 2$`,
+          `(b) $x = 5$ and (d) $x = 4$`
+        ],
+        ans: 0,
+        steps: [
+          `Part (a): $3x = 9 \\implies x = 3$.`,
+          `Part (b): $1 + x = 2x - 5 \\implies 6 = x$.`,
+          `Part (c): $3 - 2x = 2x - 5 \\implies 8 = 4x \\implies x = 2$.`,
+          `Part (d): $3 + 2x - x - 1 = 3x - 6 \\implies x + 2 = 3x - 6 \\implies 8 = 2x \\implies x = 4$.`
+        ]
+      },
+      {
+        id: `3-22`, sec: `3.1.2`,
+        prompt: `Consider a line graphed on a coordinate grid with axes scaled by 5s from $-15$ to $10$: (a) How do you find the slope? (b) What is the equation form?`,
+        question: `If a line on that grid passes through $(0, -5)$ and $(5, 5)$, what are its slope and equation?`,
+        options: [
+          `Slope $m = \\frac{1}{2}$, equation $y = \\frac{1}{2}x - 5$`,
+          `Slope $m = 2$, equation $y = 2x - 5$`,
+          `Slope $m = -2$, equation $y = -2x - 5$`,
+          `Slope $m = 2$, equation $y = 2x + 5$`
+        ],
+        ans: 1,
+        steps: [
+          `Slope $m = \\frac{\\Delta y}{\\Delta x} = \\frac{5 - (-5)}{5 - 0} = \\frac{10}{5} = 2$.`,
+          `The y-intercept is $(0, -5)$, so $b = -5$.`,
+          `In $y = mx + b$ form, the equation is $y = 2x - 5$.`
+        ]
+      },
+      {
+        id: `3-23`, sec: `3.1.2`,
+        prompt: `Samantha currently has $\\$1,500$ in the bank and spends $\\$35$ per week. How many weeks until there is $\\$905$ in the account?`,
+        question: `Which equation and solution represent Samantha's bank account?`,
+        options: [
+          `$1500 + 35w = 905$; $w = 17$ weeks`,
+          `$1500 - 35w = 905$; $w = 17$ weeks`,
+          `$1500 - 35w = 905$; $w = 26$ weeks`,
+          `$905 - 35w = 1500$; $w = 17$ weeks`
+        ],
+        ans: 1,
+        steps: [
+          `Let $w$ = number of weeks.`,
+          `Equation: $1500 - 35w = 905$.`,
+          `Subtract $1500$: $-35w = -595$.`,
+          `Divide by $-35$: $w = 17$ weeks.`
+        ]
+      },
+      {
+        id: `3-24`, sec: `3.1.2`,
+        prompt: `Determine the equation of the line containing the points in the table: $(-2, -7)$, $(-1, -4)$, $(2, 5)$, $(3, 8)$.`,
+        question: `What is the equation of the line?`,
+        options: [
+          `$y = 3x - 1$`,
+          `$y = 3x + 1$`,
+          `$y = -3x - 1$`,
+          `$y = \\frac{1}{3}x - 1$`
+        ],
+        ans: 0,
+        steps: [
+          `Find slope between $(-2, -7)$ and $(-1, -4)$: $m = \\frac{-4 - (-7)}{-1 - (-2)} = \\frac{3}{1} = 3$.`,
+          `Use point $(2, 5)$ in $y = 3x + b$: $5 = 3(2) + b \\implies 5 = 6 + b \\implies b = -1$.`,
+          `Equation: $y = 3x - 1$. Check $(3,8)$: $3(3)-1 = 8$.`
+        ]
+      },
+      {
+        id: `3-30`, sec: `3.2.1`,
+        prompt: `Combine like terms: (a) $2x+3x+3+4x^2+10+x$, (b) $4x+4y^2+y^2+9+10+x+3x$, (c) $2x^2+30+3x^2+4x^2+14+x$, (d) $20+5xy+4y^2+10+y^2+xy$.`,
+        question: `Which simplified expression matches part (d)?`,
+        options: [
+          `$5y^2 + 6xy + 30$`,
+          `$4y^4 + 5xy + 30$`,
+          `$5y^2 + 5xy + 30$`,
+          `$11xy^2 + 30$`
+        ],
+        ans: 0,
+        steps: [
+          `Part (a): $4x^2 + (2+3+1)x + (3+10) = 4x^2 + 6x + 13$.`,
+          `Part (b): $(4+1)y^2 + (4+1+3)x + (9+10) = 5y^2 + 8x + 19$.`,
+          `Part (c): $(2+3+4)x^2 + x + (30+14) = 9x^2 + x + 44$.`,
+          `Part (d): $(4+1)y^2 + (5+1)xy + (20+10) = 5y^2 + 6xy + 30$.`
+        ]
+      },
+      {
+        id: `3-31`, sec: `3.2.1`,
+        prompt: `Solve for $x$ and check: (a) $3x + 5 - x = x - 3$, (b) $5x - (x + 1) = 5 - 2x$.`,
+        question: `What are the solutions to (a) and (b)?`,
+        options: [
+          `(a) $x = -8$ and (b) $x = 1$`,
+          `(a) $x = -2$ and (b) $x = 2$`,
+          `(a) $x = 8$ and (b) $x = 1$`,
+          `(a) $x = -8$ and (b) $x = \\frac{2}{3}$`
+        ],
+        ans: 0,
+        steps: [
+          `Part (a): $2x + 5 = x - 3 \\implies x = -8$. Check: $3(-8)+5-(-8) = -11$ and $-8-3 = -11$.`,
+          `Part (b): $5x - x - 1 = 5 - 2x \\implies 4x - 1 = 5 - 2x \\implies 6x = 6 \\implies x = 1$.`,
+          `Check (b): $5(1) - (1+1) = 3$ and $5 - 2(1) = 3$.`
+        ]
+      },
+      {
+        id: `3-32`, sec: `3.2.1`,
+        prompt: `Fisher thinks that any two lines must have a point of intersection. Is Fisher's claim correct?`,
+        question: `Which response correctly evaluates Fisher's claim?`,
+        options: [
+          `Correct — every pair of distinct lines crosses at one point.`,
+          `Incorrect — parallel lines such as $y = 2x + 1$ and $y = 2x - 4$ never intersect.`,
+          `Incorrect — perpendicular lines never intersect.`,
+          `Correct — as long as both lines have positive slopes.`
+        ],
+        ans: 1,
+        steps: [
+          `Fisher's claim is incorrect.`,
+          `Counterexample: $y = 2x + 1$ and $y = 2x - 4$ have the same slope ($m = 2$) and different y-intercepts ($1 \\neq -4$).`,
+          `Because they are parallel, they stay $5$ units apart vertically and never intersect.`
+        ]
+      },
+      {
+        id: `3-33`, sec: `3.2.1`,
+        prompt: `In an election, candidate C received $15,000$ fewer votes than candidate B. A total of $109,000$ votes were cast for these two candidates.`,
+        question: `How many votes did candidate B receive?`,
+        options: [
+          `$47,000$ votes`,
+          `$54,500$ votes`,
+          `$62,000$ votes`,
+          `$94,000$ votes`
+        ],
+        ans: 2,
+        steps: [
+          `Let $B$ = votes for candidate B. Then candidate C received $B - 15000$.`,
+          `Equation: $B + (B - 15000) = 109000$.`,
+          `Combine terms: $2B - 15000 = 109000 \\implies 2B = 124000 \\implies B = 62,000$ votes.`
+        ]
+      },
+      {
+        id: `3-34`, sec: `3.2.1`,
+        prompt: `Evaluate: (a) $10\\frac{7}{9}+(-9\\frac{2}{3})$, (b) $-10\\frac{7}{10}-2\\frac{3}{5}$, (c) $(4\\frac{1}{2})(-3\\frac{3}{10})$, (d) $-8\\frac{3}{5}\\div 1\\frac{1}{5}$.`,
+        question: `What are the values of (a) and (d)?`,
+        options: [
+          `(a) $1\\frac{1}{9}$ and (d) $-7\\frac{1}{6}$`,
+          `(a) $1\\frac{5}{9}$ and (d) $-6\\frac{1}{5}$`,
+          `(a) $-1\\frac{1}{9}$ and (d) $-7\\frac{1}{6}$`,
+          `(a) $1\\frac{1}{9}$ and (d) $7\\frac{1}{6}$`
+        ],
+        ans: 0,
+        steps: [
+          `Part (a): $10\\frac{7}{9} - 9\\frac{6}{9} = 1\\frac{1}{9}$.`,
+          `Part (b): $-10\\frac{7}{10} - 2\\frac{6}{10} = -12\\frac{13}{10} = -13\\frac{3}{10}$.`,
+          `Part (c): $(\\frac{9}{2})(-\\frac{33}{10}) = -\\frac{297}{20} = -14\\frac{17}{20}$.`,
+          `Part (d): $(-\\frac{43}{5}) \\div (\\frac{6}{5}) = -\\frac{43}{5}\\cdot\\frac{5}{6} = -\\frac{43}{6} = -7\\frac{1}{6}$.`
+        ]
+      },
+      {
+        id: `3-35`, sec: `3.2.1`,
+        prompt: `Write simplified perimeter expressions for algebra tile shapes built from $x^2$, $xy$, $x$, $y$, and $1$ tiles.`,
+        question: `Which expression represents the perimeter of a single $xy$-tile (dimensions $x$ by $y$)?`,
+        options: [
+          `$xy$`,
+          `$x + y$`,
+          `$2x + 2y$`,
+          `$2xy$`
+        ],
+        ans: 2,
+        steps: [
+          `An $xy$-tile is a rectangle with side lengths $x$ and $y$.`,
+          `Perimeter adds all four outer edges: $x + y + x + y = 2x + 2y$.`,
+          `Notice that interior shared edges between joined tiles are NOT counted in perimeter.`
+        ]
+      },
+      {
+        id: `3-39`, sec: `3.2.2`,
+        prompt: `On an Equation Mat, a student flips tiles from the subtraction region to the addition region, removes zero pairs like $-x$ and $x$ on one side, adds $2$ unit tiles to both sides, and flips left and right sides.`,
+        question: `Which tile move is ALWAYS legal on an Equation Mat when solving for $x$?`,
+        options: [
+          `Removing $-x$ from the left side without changing the right side`,
+          `Flipping a tile from the subtraction region to the addition region of the same side (changing its sign)`,
+          `Deleting all negative unit tiles from only the left side`,
+          `Adding $2$ units to the left side and $-2$ units to the right side`
+        ],
+        ans: 1,
+        steps: [
+          `Flipping a tile from the $-$ region to the $+$ region on the same side represents subtracting a negative (or adding the opposite), which keeps that side's value identical.`,
+          `Removing zero pairs ($x$ and $-x$, or $2$ and $-2$) on one side removes $0$, keeping balance.`,
+          `Adding the exact same tiles to BOTH sides preserves equality; flipping the entire left and right sides simply swaps the equation $A=B \\iff B=A$.`
+        ]
+      },
+      {
+        id: `3-40`, sec: `3.2.2`,
+        prompt: `Find the equation of the line represented by the table: $(2,2)$, $(4,3)$, $(6,4)$, $(8,5)$.`,
+        question: `Which equation matches the table?`,
+        options: [
+          `$y = 2x - 2$`,
+          `$y = \\frac{1}{2}x + 1$`,
+          `$y = \\frac{1}{2}x + 2$`,
+          `$y = x$`
+        ],
+        ans: 1,
+        steps: [
+          `Compute slope: $m = \\frac{3-2}{4-2} = \\frac{1}{2}$.`,
+          `Plug $(2,2)$ into $y = \\frac{1}{2}x + b$: $2 = \\frac{1}{2}(2) + b \\implies 2 = 1 + b \\implies b = 1$.`,
+          `Equation: $y = \\frac{1}{2}x + 1$.`
+        ]
+      },
+      {
+        id: `3-41`, sec: `3.2.2`,
+        prompt: `Consider the rule $y = \\frac{1}{2}x - 4$. Calculate the x-intercept and explain how to identify it on a graph and table.`,
+        question: `What is the x-intercept of $y = \\frac{1}{2}x - 4$?`,
+        options: [
+          `$(0, -4)$`,
+          `$(4, 0)$`,
+          `$(8, 0)$`,
+          `$(-8, 0)$`
+        ],
+        ans: 2,
+        steps: [
+          `Set $y = 0$: $0 = \\frac{1}{2}x - 4 \\implies 4 = \\frac{1}{2}x \\implies x = 8$.`,
+          `On a graph, it is the point $(8, 0)$ where the line crosses the x-axis.`,
+          `In a table, it is the row where $y = 0$.`
+        ]
+      },
+      {
+        id: `3-42`, sec: `3.2.2`,
+        prompt: `Evaluate each expression for $a = \\frac{2}{3}$, if possible: (a) $24a$, (b) $(5^a)^3$, (c) $\\frac{a}{0}$, (d) $\\frac{0}{a}$.`,
+        question: `What are the values of (b), (c), and (d)?`,
+        options: [
+          `(b) $25$, (c) $0$, (d) undefined`,
+          `(b) $25$, (c) undefined, (d) $0$`,
+          `(b) $15$, (c) undefined, (d) $0$`,
+          `(b) $125$, (c) undefined, (d) $0$`
+        ],
+        ans: 1,
+        steps: [
+          `Part (a): $24(\\frac{2}{3}) = 16$.`,
+          `Part (b): $(5^{2/3})^3 = 5^{(2/3)\\cdot 3} = 5^2 = 25$.`,
+          `Part (c): $\\frac{2/3}{0}$ is undefined because division by zero is impossible.`,
+          `Part (d): $\\frac{0}{2/3} = 0$.`
+        ]
+      },
+      {
+        id: `3-43`, sec: `3.2.2`,
+        prompt: `What is the slope of the line that goes through the points $(-7, 10)$ and $(1, 4)$?`,
+        question: `Choose the correct slope:`,
+        options: [
+          `$-\\frac{1}{7}$`,
+          `$-\\frac{3}{4}$`,
+          `$1$`,
+          `$\\frac{4}{7}$`
+        ],
+        ans: 1,
+        steps: [
+          `Use $m = \\frac{y_2 - y_1}{x_2 - x_1}$.`,
+          `$m = \\frac{4 - 10}{1 - (-7)} = \\frac{-6}{8} = -\\frac{3}{4}$.`
+        ]
+      },
+      {
+        id: `3-44`, sec: `3.2.2`,
+        prompt: `Rewrite using exponential notation or by combining like terms: (a) $5x^{3/4}(3x^{5/4})$, (b) $5x + 3x$, (c) $6x(x)$, (d) $bx + x$.`,
+        question: `Which choice correctly simplifies (a) and (d)?`,
+        options: [
+          `(a) $15x^2$ and (d) $(b+1)x$`,
+          `(a) $8x^2$ and (d) $bx^2$`,
+          `(a) $15x^{15/16}$ and (d) $bx + x$`,
+          `(a) $15x^2$ and (d) $2bx$`
+        ],
+        ans: 0,
+        steps: [
+          `Part (a): $5\\cdot 3 \\cdot x^{3/4 + 5/4} = 15x^{8/4} = 15x^2$.`,
+          `Part (b): $5x + 3x = 8x$.`,
+          `Part (c): $6x(x) = 6x^2$.`,
+          `Part (d): Factor out $x$ to combine: $bx + 1x = (b+1)x$.`
+        ]
+      },
+      {
+        id: `3-47`, sec: `3.2.3`,
+        prompt: `How might you add $(36 - 28 + 17) + (-32 + (-18) + 12)$?`,
+        question: `What is the final sum after pairing corresponding numbers?`,
+        options: [
+          `$-13$`,
+          `$13$`,
+          `$-46$`,
+          `$-37$`
+        ],
+        ans: 0,
+        steps: [
+          `Group corresponding positions: $(36 - 32) + (-28 - 18) + (17 + 12)$.`,
+          `Simplify each pair: $4 + (-46) + 29$.`,
+          `Combine: $-42 + 29 = -13$.`
+        ]
+      },
+      {
+        id: `3-48`, sec: `3.2.3`,
+        prompt: `Compare adding $(36x^2 - 28x + 17) + (-32x^2 - 18x + 12)$ to problem 3-47.`,
+        question: `What is the resulting polynomial sum?`,
+        options: [
+          `$-13x^3$`,
+          `$4x^2 - 46x + 29$`,
+          `$4x^4 - 46x^2 + 29$`,
+          `$68x^2 - 10x + 29$`
+        ],
+        ans: 1,
+        steps: [
+          `Just like 3-47, we add the same coefficient pairs: $36 + (-32) = 4$, $-28 + (-18) = -46$, $17 + 12 = 29$.`,
+          `Unlike 3-47, the terms have different variable powers ($x^2$, $x$, constant), so they cannot merge into a single number.`,
+          `Result: $4x^2 - 46x + 29$.`
+        ]
+      },
+      {
+        id: `3-49`, sec: `3.2.3`,
+        prompt: `A student adds coefficients $12$ and $-8$ (keeping the variable the same), adds $-15$ and $-27$ (keeping the variable the same), and adds constants $-25$ and $-36$.`,
+        question: `Which pair of polynomials could the student have added, and what question confirms the exact polynomials?`,
+        options: [
+          `$(12x^2 - 15x - 25) + (-8x^2 - 27x - 36)$; ask what variables and exponents belong on the first two term pairs`,
+          `$(12x - 15x - 25) + (-8x - 27x - 36)$; no question needed`,
+          `$(12x^2 - 15x^2 - 25) + (-8 - 27 - 36)$; ask about the constants`,
+          `$(4x^2 - 42x - 61)$; ask for the product`
+        ],
+        ans: 0,
+        steps: [
+          `Possible polynomials: $(12x^2 - 15x - 25)$ and $(-8x^2 - 27x - 36)$ (sum $= 4x^2 - 42x - 61$).`,
+          `To confirm, ask the student which variable letters and exponents were attached to the $12$/$-8$ pair and the $-15$/$-27$ pair.`
+        ]
+      },
+      {
+        id: `3-50`, sec: `3.2.3`,
+        prompt: `Fix each false equation: (a) $(5x^{3/4})^4 = 5x^3$, (b) $5x + 3x^2 = 8x^2$, (c) $6x^3(x^2) = 216x^6$.`,
+        question: `Which choice shows the corrected right-hand sides for (a) and (c)?`,
+        options: [
+          `(a) $625x^3$ and (c) $6x^5$`,
+          `(a) $20x^3$ and (c) $6x^6$`,
+          `(a) $625x^3$ and (c) $36x^5$`,
+          `(a) $5x^{19/4}$ and (c) $6x^5$`
+        ],
+        ans: 0,
+        steps: [
+          `Part (a): Raise $5$ to the 4th power: $5^4 x^3 = 625x^3$.`,
+          `Part (b): $5x$ and $3x^2$ are unlike terms and cannot combine (or change $5x$ to $5x^2$ so $5x^2+3x^2=8x^2$).`,
+          `Part (c): Multiply coefficients ($6\\cdot 1 = 6$) and add exponents ($3+2=5$): $6x^5$.`
+        ]
+      },
+      {
+        id: `3-51`, sec: `3.2.3`,
+        prompt: `(a) Solve $6x - 12y = 15$ for $y$. (b) How many solutions does $\\frac{2}{3}x + 24y = -6y + 15$ have? (c) Find $x$ when $y=0$ in (a).`,
+        question: `Which choice correctly answers parts (a), (b), and (c)?`,
+        options: [
+          `(a) $y = \\frac{1}{2}x - \\frac{5}{4}$, (b) infinitely many, (c) $x = 2.5$`,
+          `(a) $y = -\\frac{1}{2}x + \\frac{5}{4}$, (b) one solution, (c) $x = 2.5$`,
+          `(a) $y = 2x - 15$, (b) no solution, (c) $x = -2.5$`,
+          `(a) $y = \\frac{1}{2}x - 15$, (b) infinitely many, (c) $x = 15$`
+        ],
+        ans: 0,
+        steps: [
+          `Part (a): $-12y = -6x + 15 \\implies y = \\frac{-6}{-12}x + \\frac{15}{-12} = \\frac{1}{2}x - \\frac{5}{4}$.`,
+          `Part (b): A single linear equation in two variables represents a line, so it has infinitely many $(x, y)$ solutions.`,
+          `Part (c): Set $y=0$ in $6x - 12(0) = 15 \\implies 6x = 15 \\implies x = \\frac{15}{6} = 2.5$.`
+        ]
+      },
+      {
+        id: `3-52`, sec: `3.2.3`,
+        prompt: `Determine whether each rough-draft expression equals $1$: (a) $\\frac{5y^{-1}}{5y^{-1}}$, (b) $\\frac{2}{3}(1.5)$, (c) $\\frac{3}{8}x^0$.`,
+        question: `Which expressions represent $1$ (assuming $y \\neq 0$)?`,
+        options: [
+          `All three: (a), (b), and (c)`,
+          `(a) and (b) only`,
+          `(b) and (c) only`,
+          `(a) only`
+        ],
+        ans: 1,
+        steps: [
+          `Part (a): Any nonzero quantity divided by itself equals $1$ ($y \\neq 0$).`,
+          `Part (b): $1.5 = \\frac{3}{2}$, and $\\frac{2}{3} \\cdot \\frac{3}{2} = \\frac{6}{6} = 1$.`,
+          `Part (c): $\\frac{3}{8}x^0 = \\frac{3}{8}(1) = \\frac{3}{8} \\neq 1$.`
+        ]
+      },
+      {
+        id: `3-55`, sec: `3.2.4`,
+        prompt: `A rectangle is split into side lengths $(7 + 3)$ and $(11 + 8)$.`,
+        question: `What are the four sub-rectangle areas and the total area?`,
+        options: [
+          `Parts: $77, 56, 33, 24$; Total: $190$`,
+          `Parts: $77, 33, 21, 88$; Total: $219$`,
+          `Parts: $18, 15, 14, 11$; Total: $58$`,
+          `Parts: $70, 50, 30, 20$; Total: $170$`
+        ],
+        ans: 0,
+        steps: [
+          `Multiply each row by each column: $7\\cdot 11 = 77$, $7\\cdot 8 = 56$, $3\\cdot 11 = 33$, $3\\cdot 8 = 24$.`,
+          `Sum: $77 + 56 + 33 + 24 = 190$.`,
+          `Check with total sides: $(7+3)(11+8) = 10 \\cdot 19 = 190$.`
+        ]
+      },
+      {
+        id: `3-56`, sec: `3.2.4`,
+        prompt: `An algebra tile rectangle has top row $x^2, x^2, x, x, x, x$ and two lower rows each containing $x, x, 1, 1, 1, 1$.`,
+        question: `Which equation writes its area as a product and as a sum?`,
+        options: [
+          `$(2x + 4)(x + 2) = 2x^2 + 8x + 8$`,
+          `$(2x + 2)(x + 4) = 2x^2 + 10x + 8$`,
+          `$(x + 4)(x + 2) = x^2 + 6x + 8$`,
+          `$(2x + 4)(x + 1) = 2x^2 + 6x + 4$`
+        ],
+        ans: 0,
+        steps: [
+          `Count width across the top: two $x$-lengths and four $1$-lengths $= 2x + 4$.`,
+          `Count height along the side: one $x$-length and two $1$-lengths $= x + 2$.`,
+          `Count all tiles inside: two $x^2$-tiles, eight $x$-tiles, eight $1$-tiles $\\implies 2x^2 + 8x + 8$.`
+        ]
+      },
+      {
+        id: `3-57`, sec: `3.2.4`,
+        prompt: `Nathan wants to solve $\\frac{x}{6} = \\frac{5}{2}$ and $\\frac{x}{10} = \\frac{2}{5}$ for $x$.`,
+        question: `What should Nathan do first for $\\frac{x}{6} = \\frac{5}{2}$, and what are the two solutions?`,
+        options: [
+          `Multiply both sides by $6$; $x = 15$ and $x = 4$`,
+          `Divide both sides by $6$; $x = \\frac{5}{12}$ and $x = \\frac{1}{25}$`,
+          `Multiply both sides by $2$; $x = 5$ and $x = 4$`,
+          `Add $6$ to both sides; $x = 8.5$ and $x = 10.4$`
+        ],
+        ans: 0,
+        steps: [
+          `Undo dividing by $6$ by multiplying both sides by $6$: $x = 6 \\cdot \\frac{5}{2} = \\frac{30}{2} = 15$.`,
+          `Check: $\\frac{15}{6} = \\frac{5}{2}$.`,
+          `For $\\frac{x}{10} = \\frac{2}{5}$, multiply both sides by $10$: $x = 10 \\cdot \\frac{2}{5} = 4$.`
+        ]
+      },
+      {
+        id: `3-58`, sec: `3.2.4`,
+        prompt: `Jamila's line passes through $(1, 1)$ and $(2, 4)$.`,
+        question: `What are the slope, y-intercept, and equation of Jamila's line?`,
+        options: [
+          `Slope $3$, y-intercept $(0, -2)$, equation $y = 3x - 2$`,
+          `Slope $\\frac{1}{3}$, y-intercept $(0, \\frac{2}{3})$, equation $y = \\frac{1}{3}x + \\frac{2}{3}$`,
+          `Slope $3$, y-intercept $(0, 1)$, equation $y = 3x + 1$`,
+          `Slope $-3$, y-intercept $(0, 4)$, equation $y = -3x + 4$`
+        ],
+        ans: 0,
+        steps: [
+          `Slope $m = \\frac{4 - 1}{2 - 1} = 3$.`,
+          `Substitute $(1, 1)$: $1 = 3(1) + b \\implies b = -2$, so y-intercept is $(0, -2)$.`,
+          `Equation: $y = 3x - 2$.`
+        ]
+      },
+      {
+        id: `3-59`, sec: `3.2.4`,
+        prompt: `Scientific calculators: $10,000$ sold plus $1,500$/month. Graphing calculators: $18,000$ sold plus $1,300$/month.`,
+        question: `After how many months will total sales of both models be equal?`,
+        options: [
+          `$20$ months`,
+          `$30$ months`,
+          `$40$ months`,
+          `$50$ months`
+        ],
+        ans: 2,
+        steps: [
+          `Set up equations ($m$ = months): $10000 + 1500m = 18000 + 1300m$.`,
+          `Subtract $1300m$ and $10000$: $200m = 8000$.`,
+          `Divide by $200$: $m = 40$ months (both reach $70,000$ calculators).`
+        ]
+      },
+      {
+        id: `3-60`, sec: `3.2.4`,
+        prompt: `Graph $y = 2x^2 - x - 3$ and determine its x- and y-intercepts.`,
+        question: `What are the y-intercept and x-intercepts of $y = 2x^2 - x - 3$?`,
+        options: [
+          `y-int $(0, -3)$; x-ints $(-1, 0)$ and $(1.5, 0)$`,
+          `y-int $(0, 3)$; x-ints $(1, 0)$ and $(-1.5, 0)$`,
+          `y-int $(0, -3)$; x-ints $(-3, 0)$ and $(2, 0)$`,
+          `y-int $(0, -1)$; x-ints $(1, 0)$ and $(-1.5, 0)$`
+        ],
+        ans: 0,
+        steps: [
+          `Set $x = 0$ for y-intercept: $y = 2(0)^2 - 0 - 3 = -3$, giving $(0, -3)$.`,
+          `Check values for $y = 0$: at $x = -1$, $2(-1)^2 - (-1) - 3 = 0$; at $x = 1.5$, $2(2.25) - 1.5 - 3 = 0$.`,
+          `x-intercepts are $(-1, 0)$ and $(1.5, 0)$.`
+        ]
+      },
+      {
+        id: `3-65`, sec: `3.2.5`,
+        prompt: `Examine the algebra tile rectangle (b) containing two $x^2$-tiles, five $x$-tiles, and two $1$-tiles arranged in a $(2x + 1)$ by $(x + 2)$ grid.`,
+        question: `Which equation expresses the rectangle's area as a product and as a sum?`,
+        options: [
+          `$(2x + 1)(x + 2) = 2x^2 + 5x + 2$`,
+          `$(2x + 2)(x + 1) = 2x^2 + 4x + 2$`,
+          `$(x + 1)(x + 2) = x^2 + 3x + 2$`,
+          `$(2x + 1)(x + 2) = 2x^2 + 3x + 2$`
+        ],
+        ans: 0,
+        steps: [
+          `Length $= 2x + 1$, Width $= x + 2$.`,
+          `Partial products: $2x(x) + 2x(2) + 1(x) + 1(2) = 2x^2 + 4x + x + 2$.`,
+          `Combine like terms: $(2x + 1)(x + 2) = 2x^2 + 5x + 2$.`
+        ]
+      },
+      {
+        id: `3-66`, sec: `3.2.5`,
+        prompt: `In a 2&times;2 generic rectangle, the top side lengths are $8$ and $6$, the top-left area is $40$, and the bottom-right area is $18$.`,
+        question: `What is the total area of the entire rectangle?`,
+        options: [
+          `$58$`,
+          `$84$`,
+          `$112$`,
+          `$140$`
+        ],
+        ans: 2,
+        steps: [
+          `Top-left area $40$ with width $8$ means top height $= 40 \\div 8 = 5$.`,
+          `Bottom-right area $18$ with width $6$ means bottom height $= 18 \\div 6 = 3$.`,
+          `Find missing parts: top-right $= 6 \\cdot 5 = 30$; bottom-left $= 8 \\cdot 3 = 24$.`,
+          `Total area $= 40 + 30 + 24 + 18 = 112$ (check: $(8+6)(5+3) = 14\\cdot 8 = 112$).`
+        ]
+      },
+      {
+        id: `3-67`, sec: `3.2.5`,
+        prompt: `Solve each proportion for $x$: (a) $\\frac{x}{8} = \\frac{3}{4}$, (b) $\\frac{2}{5} = \\frac{x}{40}$, (c) $\\frac{1}{8} = \\frac{x}{12}$, (d) $\\frac{x}{10} = \\frac{12}{15}$.`,
+        question: `What are the four solutions (a, b, c, d)?`,
+        options: [
+          `$6,\\ 16,\\ 1.5,\\ 8$`,
+          `$6,\\ 16,\\ 2,\\ 8$`,
+          `$12,\\ 16,\\ 1.5,\\ 7.5$`,
+          `$6,\\ 20,\\ 1.5,\\ 8$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $x = 8 \\cdot \\frac{3}{4} = 6$.`,
+          `(b) $x = 40 \\cdot \\frac{2}{5} = 16$.`,
+          `(c) $x = 12 \\cdot \\frac{1}{8} = \\frac{12}{8} = 1.5$.`,
+          `(d) $x = 10 \\cdot \\frac{12}{15} = 10 \\cdot \\frac{4}{5} = 8$.`
+        ]
+      },
+      {
+        id: `3-68`, sec: `3.2.5`,
+        prompt: `Mailboxes Plus charges $\\$5 + \\$0.25$ per ounce. United Packages charges $\\$2 + \\$0.35$ per ounce. Mr. Molinari's package costs the same with either service.`,
+        question: `How much does Mr. Molinari's package weigh?`,
+        options: [
+          `$20$ ounces`,
+          `$25$ ounces`,
+          `$30$ ounces`,
+          `$35$ ounces`
+        ],
+        ans: 2,
+        steps: [
+          `Set costs equal ($w$ = weight in ounces): $5 + 0.25w = 2 + 0.35w$.`,
+          `Subtract $2$ and $0.25w$: $3 = 0.10w$.`,
+          `Divide by $0.10$: $w = 30$ ounces.`
+        ]
+      },
+      {
+        id: `3-69`, sec: `3.2.5`,
+        prompt: `Find the equation of the line with y-intercept $(0, -3)$ that passes through $(-9, -9)$.`,
+        question: `Which equation represents this line?`,
+        options: [
+          `$y = \\frac{2}{3}x - 3$`,
+          `$y = \\frac{3}{2}x - 3$`,
+          `$y = -\\frac{2}{3}x - 3$`,
+          `$y = \\frac{2}{3}x + 3$`
+        ],
+        ans: 0,
+        steps: [
+          `Find slope: $m = \\frac{-9 - (-3)}{-9 - 0} = \\frac{-6}{-9} = \\frac{2}{3}$.`,
+          `Since the y-intercept is $(0, -3)$, $b = -3$.`,
+          `Equation: $y = \\frac{2}{3}x - 3$.`
+        ]
+      },
+      {
+        id: `3-70`, sec: `3.2.5`,
+        prompt: `Evaluate: (a) $-7\\frac{5}{6} + (-7\\frac{1}{4})$, (b) $-8\\frac{1}{2} - (-3\\frac{1}{4})$, (c) $(-2\\frac{3}{7})(-7)$, (d) $-2\\frac{1}{8} \\div \\frac{1}{5}$.`,
+        question: `What are the values of (b) and (c)?`,
+        options: [
+          `(b) $-5\\frac{1}{4}$ and (c) $17$`,
+          `(b) $-11\\frac{3}{4}$ and (c) $14\\frac{3}{7}$`,
+          `(b) $-5\\frac{1}{4}$ and (c) $-17$`,
+          `(b) $-4\\frac{3}{4}$ and (c) $17$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $-7\\frac{10}{12} - 7\\frac{3}{12} = -15\\frac{1}{12}$.`,
+          `(b) $-8\\frac{2}{4} + 3\\frac{1}{4} = -5\\frac{1}{4}$.`,
+          `(c) $(-\\frac{17}{7})(-7) = 17$.`,
+          `(d) $(-\\frac{17}{8}) \\cdot 5 = -\\frac{85}{8} = -10\\frac{5}{8}$.`
+        ]
+      },
+      {
+        id: `3-77`, sec: `3.2.6`,
+        prompt: `Multiply using a generic rectangle: (a) $(2x+5)(x+6)$, (b) $(m-3)(3m+5)$, (c) $(12x+1)(x^2-5)$, (d) $(3-5y)(2+y)$.`,
+        question: `Which choice shows the correct expanded sums for (b) and (c)?`,
+        options: [
+          `(b) $3m^2 - 4m - 15$ and (c) $12x^3 + x^2 - 60x - 5$`,
+          `(b) $3m^2 + 4m - 15$ and (c) $12x^3 - 60x - 5$`,
+          `(b) $3m^2 - 14m - 15$ and (c) $12x^3 + x^2 + 60x - 5$`,
+          `(b) $3m^2 - 4m + 15$ and (c) $12x^2 + x - 5$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $2x^2 + 12x + 5x + 30 = 2x^2 + 17x + 30$.`,
+          `(b) $3m^2 + 5m - 9m - 15 = 3m^2 - 4m - 15$.`,
+          `(c) $12x^3 - 60x + x^2 - 5 = 12x^3 + x^2 - 60x - 5$.`,
+          `(d) $6 + 3y - 10y - 5y^2 = -5y^2 - 7y + 6$.`
+        ]
+      },
+      {
+        id: `3-78`, sec: `3.2.6`,
+        prompt: `A linear tile pattern shows Figure $1$ has $4$ tiles and increases by $+8$ tiles every figure.`,
+        question: `What linear rule gives the number of tiles $y$ in Figure $x$?`,
+        options: [
+          `$y = 4x + 8$`,
+          `$y = 8x - 4$`,
+          `$y = 8x + 4$`,
+          `$y = 4x - 8$`
+        ],
+        ans: 1,
+        steps: [
+          `Growth rate (slope) $m = 8$ tiles per figure.`,
+          `Work backward from Figure $1$ ($4$ tiles) to Figure $0$: $4 - 8 = -4$.`,
+          `Rule: $y = 8x - 4$. Check Figure 1: $8(1)-4 = 4$.`
+        ]
+      },
+      {
+        id: `3-79`, sec: `3.2.6`,
+        prompt: `Caterpillar A eats $12$ leaves/hr from a plant with $65$ leaves. Caterpillar B eats $7.5$ leaves/hr from a plant with $47$ leaves.`,
+        question: `When will both plants have the same number of leaves, and how many leaves will each have?`,
+        options: [
+          `After $4$ hours; $17$ leaves each`,
+          `After $3$ hours; $29$ leaves each`,
+          `After $4$ hours; $23$ leaves each`,
+          `After $6$ hours; $2$ leaves each`
+        ],
+        ans: 0,
+        steps: [
+          `Equation ($t$ = hours): $65 - 12t = 47 - 7.5t$.`,
+          `Add $12t$ and subtract $47$: $18 = 4.5t \\implies t = 4$ hours.`,
+          `Leaves left: $65 - 12(4) = 65 - 48 = 17$ leaves.`
+        ]
+      },
+      {
+        id: `3-80`, sec: `3.2.6`,
+        prompt: `Graph $y = 2x + 3$ and $y = x + 1$ on the same axes to find their intersection.`,
+        question: `What is the point of intersection?`,
+        options: [
+          `$(2, 7)$`,
+          `$(-2, -1)$`,
+          `$(-1, 1)$`,
+          `$(1, 2)$`
+        ],
+        ans: 1,
+        steps: [
+          `Set equations equal: $2x + 3 = x + 1$.`,
+          `Subtract $x$ and $3$: $x = -2$.`,
+          `Find $y$: $y = (-2) + 1 = -1$. Intersection: $(-2, -1)$.`
+        ]
+      },
+      {
+        id: `3-81`, sec: `3.2.6`,
+        prompt: `Are the odd numbers a closed set under addition?`,
+        question: `Which conclusion and justification is correct?`,
+        options: [
+          `Yes, because adding two odd numbers always gives an odd number.`,
+          `No, because adding two odd numbers gives an even number (e.g., $3 + 5 = 8$).`,
+          `Yes, because $1 + 2 = 3$ is odd.`,
+          `No, because $3 + 4 = 7$ is odd.`
+        ],
+        ans: 1,
+        steps: [
+          `A set is closed under addition if adding any two elements always stays inside the set.`,
+          `Counterexample: $3$ and $5$ are both odd, but $3 + 5 = 8$, which is even (not in the set of odd numbers).`,
+          `Therefore, odd numbers are NOT closed under addition.`
+        ]
+      },
+      {
+        id: `3-82`, sec: `3.2.6`,
+        prompt: `Simplify with no negative exponents: (a) $(5x^3)(-3x^{-2})$, (b) $(4p^2q)^3$, (c) $\\frac{3m^7}{m^{-1}}$.`,
+        question: `Which list gives the simplified results for (a), (b), and (c)?`,
+        options: [
+          `$-15x,\\ 64p^6q^3,\\ 3m^8$`,
+          `$-15x^5,\\ 12p^5q^3,\\ 3m^6$`,
+          `$-15x,\\ 64p^5q^3,\\ 3m^6$`,
+          `$2x,\\ 64p^6q^3,\\ 3m^8$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $5(-3)x^{3 + (-2)} = -15x^1 = -15x$.`,
+          `(b) $4^3 (p^2)^3 q^3 = 64p^6q^3$.`,
+          `(c) $3m^{7 - (-1)} = 3m^8$.`
+        ]
+      },
+      {
+        id: `3-87`, sec: `3.3.1`,
+        prompt: `Multiply: (a) $-4y(5x+8y)$, (b) $9x(-4+10y)$, (c) $(x^2-2)(x^2+3x+5)$.`,
+        question: `What is the product of part (c) $(x^2-2)(x^2+3x+5)$?`,
+        options: [
+          `$x^4 + 3x^3 + 3x^2 - 6x - 10$`,
+          `$x^4 + 3x^3 + 7x^2 - 6x - 10$`,
+          `$x^4 + 3x^2 - 6x - 10$`,
+          `$x^4 - 3x^3 + 3x^2 + 6x - 10$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $-20xy - 32y^2$.`,
+          `(b) $-36x + 90xy$.`,
+          `(c) Row $x^2$: $x^4 + 3x^3 + 5x^2$. Row $-2$: $-2x^2 - 6x - 10$.`,
+          `Combine $x^2$ terms ($5x^2 - 2x^2 = 3x^2$): $x^4 + 3x^3 + 3x^2 - 6x - 10$.`
+        ]
+      },
+      {
+        id: `3-88`, sec: `3.3.1`,
+        prompt: `Is the set of even numbers closed under addition? Is the set of odd numbers closed under addition?`,
+        question: `Which statement is true?`,
+        options: [
+          `Both even and odd numbers are closed under addition.`,
+          `Even numbers are closed under addition, but odd numbers are not.`,
+          `Odd numbers are closed under addition, but even numbers are not.`,
+          `Neither set is closed under addition.`
+        ],
+        ans: 1,
+        steps: [
+          `Two even numbers have the form $2a$ and $2b$; their sum $2a + 2b = 2(a+b)$ is always even (closed).`,
+          `Two odd numbers sum to an even number (e.g., $7 + 9 = 16$), so odd numbers are not closed under addition.`
+        ]
+      },
+      {
+        id: `3-89`, sec: `3.3.1`,
+        prompt: `A 2&times;2 generic rectangle contains $x^2$ and $-5x$ in the top row, and $3x$ and $-15$ in the bottom row.`,
+        question: `What equation represents its area as a product and as a sum?`,
+        options: [
+          `$(x + 3)(x - 5) = x^2 - 2x - 15$`,
+          `$(x - 3)(x + 5) = x^2 + 2x - 15$`,
+          `$(x + 3)(x - 5) = x^2 + 8x - 15$`,
+          `$(x + 5)(x - 3) = x^2 + 2x - 15$`
+        ],
+        ans: 0,
+        steps: [
+          `Factor top row ($x^2, -5x$): common factor $x$, leaving $x$ and $-5$ across the top.`,
+          `Factor bottom row ($3x, -15$): common factor $3$, so left dimensions are $x$ and $+3$.`,
+          `Sum: $x^2 - 5x + 3x - 15 = x^2 - 2x - 15$.`
+        ]
+      },
+      {
+        id: `3-90`, sec: `3.3.1`,
+        prompt: `Solve for $x$: (a) $|x-3|=5$, (b) $5|x|=35$, (c) $|x+1|=2$, (d) $|x+3|=-2$.`,
+        question: `What are the solutions to (a) and (d)?`,
+        options: [
+          `(a) $x = 8$ or $x = -2$; (d) No solution`,
+          `(a) $x = 8$ only; (d) $x = -5$ or $x = -1$`,
+          `(a) $x = 8$ or $x = -8$; (d) No solution`,
+          `(a) $x = 2$ or $x = -8$; (d) $x = -5$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $x - 3 = 5 \\implies x = 8$, or $x - 3 = -5 \\implies x = -2$.`,
+          `(b) $|x| = 7 \\implies x = 7$ or $x = -7$.`,
+          `(c) $x + 1 = 2 \\implies x = 1$, or $x + 1 = -2 \\implies x = -3$.`,
+          `(d) $|x + 3|$ is always $\\ge 0$, so it can never equal $-2$ (No solution).`
+        ]
+      },
+      {
+        id: `3-91`, sec: `3.3.1`,
+        prompt: `Complete the Diamond Problems where top $= xy$ and bottom $= x + y$: (a) left $-1$, top $8$; (b) left $3$, bottom $-4$; (c) right $-4$, bottom $6$.`,
+        question: `What are the missing values (other side, bottom/top) for (a) and (b)?`,
+        options: [
+          `(a) right $-8$, bottom $-9$; (b) right $-7$, top $-21$`,
+          `(a) right $8$, bottom $7$; (b) right $-1$, top $-3$`,
+          `(a) right $-8$, bottom $7$; (b) right $-7$, top $21$`,
+          `(a) right $-8$, bottom $-9$; (b) right $7$, top $21$`
+        ],
+        ans: 0,
+        steps: [
+          `Diamond (a): $(-1) \\cdot y = 8 \\implies y = -8$; bottom $= -1 + (-8) = -9$.`,
+          `Diamond (b): $3 + y = -4 \\implies y = -7$; top $= 3(-7) = -21$.`,
+          `Diamond (c): $x + (-4) = 6 \\implies x = 10$; top $= 10(-4) = -40$.`
+        ]
+      },
+      {
+        id: `3-92`, sec: `3.3.1`,
+        prompt: `Evaluate for $f(x) = 7 + |x|$ and $g(x) = x^3 - 5$: (a) $f(-5)$, (b) $g(4)$, (c) $f(0)$, (d) $f(2)$, (e) $g(-2)$, (f) $g(0)$.`,
+        question: `What are the values of (a) $f(-5)$ and (e) $g(-2)$?`,
+        options: [
+          `(a) $2$ and (e) $-11$`,
+          `(a) $12$ and (e) $-13$`,
+          `(a) $12$ and (e) $3$`,
+          `(a) $-12$ and (e) $-13$`
+        ],
+        ans: 1,
+        steps: [
+          `(a) $f(-5) = 7 + |-5| = 7 + 5 = 12$.`,
+          `(b) $g(4) = 4^3 - 5 = 64 - 5 = 59$.`,
+          `(c) $f(0) = 7 + 0 = 7$; (d) $f(2) = 7 + 2 = 9$.`,
+          `(e) $g(-2) = (-2)^3 - 5 = -8 - 5 = -13$; (f) $g(0) = -5$.`
+        ]
+      },
+      {
+        id: `3-97`, sec: `3.3.2`,
+        prompt: `Solve for all possible answers: (a) $|x|=7$, (b) $|2x|=32$, (c) $|x+7|=10$, (d) $|x|=53.1$.`,
+        question: `What are all solutions for (b) $|2x|=32$ and (c) $|x+7|=10$?`,
+        options: [
+          `(b) $x = \\pm 16$; (c) $x = 3$ or $x = -17$`,
+          `(b) $x = \\pm 64$; (c) $x = 3$ or $x = -3$`,
+          `(b) $x = 16$ only; (c) $x = 3$ or $x = 17$`,
+          `(b) $x = \\pm 16$; (c) $x = 17$ or $x = -3$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $x = 7$ or $x = -7$.`,
+          `(b) $2x = 32 \\implies x = 16$, or $2x = -32 \\implies x = -16$.`,
+          `(c) $x + 7 = 10 \\implies x = 3$, or $x + 7 = -10 \\implies x = -17$.`,
+          `(d) $x = 53.1$ or $x = -53.1$.`
+        ]
+      },
+      {
+        id: `3-98`, sec: `3.3.2`,
+        prompt: `Solve for the indicated variable: (a) $3x-2y=18$ for $x$, (b) $3x-2y=18$ for $y$, (c) $rt=d$ for $r$, (d) $C=2\\pi r$ for $r$.`,
+        question: `Which choice shows the correct isolated forms for (b) and (d)?`,
+        options: [
+          `(b) $y = \\frac{3}{2}x - 9$ and (d) $r = \\frac{C}{2\\pi}$`,
+          `(b) $y = -\\frac{3}{2}x + 9$ and (d) $r = C - 2\\pi$`,
+          `(b) $y = 3x - 18$ and (d) $r = \\frac{2\\pi}{C}$`,
+          `(b) $y = \\frac{3}{2}x + 9$ and (d) $r = \\frac{C}{2\\pi}$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $3x = 2y + 18 \\implies x = \\frac{2}{3}y + 6$.`,
+          `(b) $-2y = -3x + 18 \\implies y = \\frac{3}{2}x - 9$.`,
+          `(c) Divide by $t$: $r = \\frac{d}{t}$.`,
+          `(d) Divide by $2\\pi$: $r = \\frac{C}{2\\pi}$.`
+        ]
+      },
+      {
+        id: `3-99`, sec: `3.3.2`,
+        prompt: `Evaluate: (a) $-3\\frac{2}{9}+8\\frac{7}{9}$, (b) $-7\\frac{2}{7}-4\\frac{1}{5}$, (c) $1\\frac{5}{7}\\cdot 3\\frac{6}{7}$, (d) $-8\\frac{1}{7}\\div -5\\frac{5}{9}$.`,
+        question: `What are the values of (a) and (b)?`,
+        options: [
+          `(a) $5\\frac{5}{9}$ and (b) $-11\\frac{17}{35}$`,
+          `(a) $5\\frac{5}{9}$ and (b) $-3\\frac{3}{35}$`,
+          `(a) $11$ and (b) $-11\\frac{17}{35}$`,
+          `(a) $5\\frac{1}{3}$ and (b) $-11\\frac{3}{12}$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $8\\frac{7}{9} - 3\\frac{2}{9} = 5\\frac{5}{9}$.`,
+          `(b) $-7\\frac{10}{35} - 4\\frac{7}{35} = -11\\frac{17}{35}$.`,
+          `(c) $\\frac{12}{7}\\cdot\\frac{27}{7} = \\frac{324}{49} = 6\\frac{30}{49}$.`,
+          `(d) $(-\\frac{57}{7}) \\div (-\\frac{50}{9}) = \\frac{57\\cdot 9}{7\\cdot 50} = \\frac{513}{350} = 1\\frac{163}{350}$.`
+        ]
+      },
+      {
+        id: `3-100`, sec: `3.3.2`,
+        prompt: `Write the equation of each line: (a) slope $0$ passing through $(6, -11)$; (b) passing through $(12, 12)$ and $(20, 6)$.`,
+        question: `What are the equations for (a) and (b)?`,
+        options: [
+          `(a) $y = -11$ and (b) $y = -\\frac{3}{4}x + 21$`,
+          `(a) $x = 6$ and (b) $y = -\\frac{3}{4}x + 21$`,
+          `(a) $y = -11$ and (b) $y = \\frac{3}{4}x + 3$`,
+          `(a) $y = 6$ and (b) $y = -\\frac{4}{3}x + 28$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) Slope $0$ means horizontal line $y = b$. Passing through $(6, -11)$ gives $y = -11$.`,
+          `(b) Slope $m = \\frac{6-12}{20-12} = \\frac{-6}{8} = -\\frac{3}{4}$.`,
+          `Use $(12, 12)$: $12 = -\\frac{3}{4}(12) + b \\implies 12 = -9 + b \\implies b = 21$. Equation: $y = -\\frac{3}{4}x + 21$.`
+        ]
+      },
+      {
+        id: `3-101`, sec: `3.3.2`,
+        prompt: `Graph $y = -4x + 3$ and $y = x - 7$ on the same set of axes to find their intersection.`,
+        question: `What is their point of intersection?`,
+        options: [
+          `$(2, -5)$`,
+          `$(-2, 11)$`,
+          `$(2, 5)$`,
+          `$(1, -6)$`
+        ],
+        ans: 0,
+        steps: [
+          `Set equations equal: $-4x + 3 = x - 7$.`,
+          `Add $4x$ and $7$: $10 = 5x \\implies x = 2$.`,
+          `Substitute $x = 2$ into $y = x - 7$: $y = 2 - 7 = -5$. Point: $(2, -5)$.`
+        ]
+      },
+      {
+        id: `3-102`, sec: `3.3.2`,
+        prompt: `Rewrite using exponent properties: (a) $(x^2)(x^2y^3)$, (b) $\\frac{x^3y^4}{x^2y^3}$, (c) $(2x^2)(-3x^4)$, (d) $(2x)^3$.`,
+        question: `Which choice shows the simplified answers for (a), (b), (c), and (d)?`,
+        options: [
+          `$x^4y^3,\\ xy,\\ -6x^6,\\ 8x^3$`,
+          `$x^4y^3,\\ xy,\\ -6x^8,\\ 6x^3$`,
+          `$x^2y^3,\\ x^5y^7,\\ -6x^6,\\ 2x^3$`,
+          `$2x^4y^3,\\ xy,\\ -x^6,\\ 8x^3$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $x^{2+2}y^3 = x^4y^3$.`,
+          `(b) $x^{3-2}y^{4-3} = xy$.`,
+          `(c) $2(-3)x^{2+4} = -6x^6$.`,
+          `(d) $2^3 x^3 = 8x^3$.`
+        ]
+      },
+      {
+        id: `3-107`, sec: `3.3.3`,
+        prompt: `Solve using positive/negative cases: (a) $|9+3x|=39$, (b) $|2x+1|=10$, (c) $|-3x+9|=10$, (d) $|3.2x-4|=-5.7$.`,
+        question: `What are the solutions to (a) $|9+3x|=39$ and (d) $|3.2x-4|=-5.7$?`,
+        options: [
+          `(a) $x = 10$ or $x = -16$; (d) No solution`,
+          `(a) $x = 10$ or $x = 16$; (d) $x = -0.53$`,
+          `(a) $x = 10$ only; (d) No solution`,
+          `(a) $x = 16$ or $x = -10$; (d) No solution`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $9+3x = 39 \\implies x = 10$; $-(9+3x)=39 \\implies 9+3x=-39 \\implies 3x=-48 \\implies x=-16$.`,
+          `(b) $2x+1 = \\pm 10 \\implies x = 4.5$ or $x = -5.5$.`,
+          `(c) $-3x+9 = \\pm 10 \\implies x = -\\frac{1}{3}$ or $x = \\frac{19}{3}$.`,
+          `(d) Absolute value cannot equal $-5.7$, so No solution.`
+        ]
+      },
+      {
+        id: `3-108`, sec: `3.3.3`,
+        prompt: `Find the product using a generic rectangle or the Distributive Property: (a) $5x(x-6)$, (b) $-9y(6-3y)$.`,
+        question: `Which choice shows the correct products?`,
+        options: [
+          `(a) $5x^2 - 30x$ and (b) $-54y + 27y^2$`,
+          `(a) $5x^2 - 6$ and (b) $-54y - 27y^2$`,
+          `(a) $5x^2 - 30x$ and (b) $-54y - 27y^2$`,
+          `(a) $6x - 30$ and (b) $27y^2 + 54y$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $5x(x) + 5x(-6) = 5x^2 - 30x$.`,
+          `(b) $-9y(6) + (-9y)(-3y) = -54y + 27y^2$ (or $27y^2 - 54y$).`
+        ]
+      },
+      {
+        id: `3-109`, sec: `3.3.3`,
+        prompt: `Find the dimensions (length and width) of each generic rectangle: (a) $2x^2$ and $10x$; (b) top row $2x^2, 10x$ and bottom row $3x, 15$.`,
+        question: `What is the area equation for rectangle (b)?`,
+        options: [
+          `$(2x + 3)(x + 5) = 2x^2 + 13x + 15$`,
+          `$(2x + 5)(x + 3) = 2x^2 + 11x + 15$`,
+          `$(x + 3)(2x + 15) = 2x^2 + 21x + 45$`,
+          `$(2x + 3)(x + 5) = 2x^2 + 7x + 15$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) Factor out $2x$: $2x(x + 5) = 2x^2 + 10x$.`,
+          `(b) Top row shares $2x$ ($2x\\cdot x = 2x^2$, $2x\\cdot 5 = 10x$). Bottom row shares $+3$ ($3\\cdot x = 3x$, $3\\cdot 5 = 15$).`,
+          `Product = Sum: $(2x + 3)(x + 5) = 2x^2 + 13x + 15$.`
+        ]
+      },
+      {
+        id: `3-110`, sec: `3.3.3`,
+        prompt: `Solve and check: (a) $2(3x-4)=22$, (b) $6(2x-5)=-(x+4)$, (c) $2-(y+2)=3y$, (d) $3+4(x+1)=159$.`,
+        question: `What are the solutions to (b), (c), and (d)?`,
+        options: [
+          `(b) $x = 2$, (c) $y = 0$, (d) $x = 38$`,
+          `(b) $x = 2$, (c) $y = 1$, (d) $x = 39$`,
+          `(b) $x = \\frac{26}{11}$, (c) $y = 0$, (d) $x = 38$`,
+          `(b) $x = -2$, (c) $y = 0$, (d) $x = 38$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $6x - 8 = 22 \\implies 6x = 30 \\implies x = 5$.`,
+          `(b) $12x - 30 = -x - 4 \\implies 13x = 26 \\implies x = 2$.`,
+          `(c) $2 - y - 2 = 3y \\implies -y = 3y \\implies 4y = 0 \\implies y = 0$.`,
+          `(d) $3 + 4x + 4 = 159 \\implies 4x + 7 = 159 \\implies 4x = 152 \\implies x = 38$.`
+        ]
+      },
+      {
+        id: `3-111`, sec: `3.3.3`,
+        prompt: `Multiply: (a) $(x+3)(4x+5)$, (b) $(-2x^2-4x)(3x+4)$, (c) $(3y-8)(-x+y)$, (d) $(y-4)(3x+5y-2)$.`,
+        question: `What is the simplified product of part (b) $(-2x^2-4x)(3x+4)$?`,
+        options: [
+          `$-6x^3 - 20x^2 - 16x$`,
+          `$-6x^3 - 4x^2 - 16x$`,
+          `$-6x^3 + 4x^2 - 16x$`,
+          `$-6x^2 - 20x - 16$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $4x^2 + 17x + 15$.`,
+          `(b) $(-2x^2)(3x) + (-2x^2)(4) + (-4x)(3x) + (-4x)(4) = -6x^3 - 8x^2 - 12x^2 - 16x = -6x^3 - 20x^2 - 16x$.`,
+          `(c) $-3xy + 3y^2 + 8x - 8y$.`,
+          `(d) $3xy + 5y^2 - 2y - 12x - 20y + 8 = 3xy + 5y^2 - 12x - 22y + 8$.`
+        ]
+      },
+      {
+        id: `3-112`, sec: `3.3.3`,
+        prompt: `Solve for the indicated variable: (a) $y=2x-5$ for $x$, (b) $p=-3w+9$ for $w$, (c) $2m-6=4n+4$ for $m$, (d) $3x-y=-2y$ for $y$.`,
+        question: `Which choice shows the correct solutions for (c) and (d)?`,
+        options: [
+          `(c) $m = 2n + 5$ and (d) $y = -3x$`,
+          `(c) $m = 2n - 1$ and (d) $y = 3x$`,
+          `(c) $m = 4n + 10$ and (d) $y = -3x$`,
+          `(c) $m = 2n + 5$ and (d) $y = x$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $y + 5 = 2x \\implies x = \\frac{y+5}{2}$.`,
+          `(b) $p - 9 = -3w \\implies w = \\frac{p-9}{-3} = 3 - \\frac{p}{3}$.`,
+          `(c) $2m = 4n + 10 \\implies m = 2n + 5$.`,
+          `(d) Add $2y$ and subtract $3x$: $y = -3x$.`
+        ]
+      },
+      {
+        id: `3-114`, sec: `3.3.4`,
+        prompt: `Solve each equation: (a) $3(x-2)=-b$ (for $x$), (b) $2(x+1)+3=3(x-1)$, (c) $(x+2)(x+3)=(x+1)(x+5)$, (d) $|x-5|=8$.`,
+        question: `What are the solutions to (b), (c), and (d)?`,
+        options: [
+          `(b) $x = 8$, (c) $x = 1$, (d) $x = 13$ or $x = -3$`,
+          `(b) $x = 2$, (c) $x = 1$, (d) $x = 13$ only`,
+          `(b) $x = 8$, (c) $x = -1$, (d) $x = 13$ or $x = -3$`,
+          `(b) $x = 6$, (c) $x = 1$, (d) $x = 3$ or $x = -13$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $3x - 6 = -b \\implies 3x = 6 - b \\implies x = 2 - \\frac{b}{3}$.`,
+          `(b) $2x + 5 = 3x - 3 \\implies 8 = x$.`,
+          `(c) $x^2 + 5x + 6 = x^2 + 6x + 5 \\implies 5x + 6 = 6x + 5 \\implies x = 1$.`,
+          `(d) $x - 5 = 8 \\implies x = 13$, or $x - 5 = -8 \\implies x = -3$.`
+        ]
+      },
+      {
+        id: `3-115`, sec: `3.3.4`,
+        prompt: `Find the equation of the line for the table: $(3, 4)$, $(-2, -11)$, $(5, 10)$, $(12, 31)$.`,
+        question: `Which linear equation matches $f(x)$?`,
+        options: [
+          `$f(x) = 3x - 5$`,
+          `$f(x) = 3x + 5$`,
+          `$f(x) = \\frac{1}{3}x + 3$`,
+          `$f(x) = -3x + 13$`
+        ],
+        ans: 0,
+        steps: [
+          `Slope between $(3,4)$ and $(5,10)$: $m = \\frac{10-4}{5-3} = \\frac{6}{2} = 3$.`,
+          `Use $(3, 4)$: $4 = 3(3) + b \\implies 4 = 9 + b \\implies b = -5$.`,
+          `Equation: $f(x) = 3x - 5$. Check $(12, 31)$: $3(12)-5 = 31$.`
+        ]
+      },
+      {
+        id: `3-116`, sec: `3.3.4`,
+        prompt: `Find the equation of the line with slope $\\frac{1}{5}$ that passes through $(10, 9)$.`,
+        question: `Which equation represents this line?`,
+        options: [
+          `$y = \\frac{1}{5}x + 7$`,
+          `$y = \\frac{1}{5}x + 9$`,
+          `$y = 5x - 41$`,
+          `$y = \\frac{1}{5}x - 7$`
+        ],
+        ans: 0,
+        steps: [
+          `Substitute $m = \\frac{1}{5}$ and $(10, 9)$ into $y = mx + b$: $9 = \\frac{1}{5}(10) + b$.`,
+          `$9 = 2 + b \\implies b = 7$.`,
+          `Equation: $y = \\frac{1}{5}x + 7$.`
+        ]
+      },
+      {
+        id: `3-117`, sec: `3.3.4`,
+        prompt: `Checkpoint 3 — Compute with fractions: (a) $-\\frac{2}{3} + (-\\frac{1}{8})$, (b) $3\\frac{1}{2} - (-1\\frac{1}{3})$, (c) $(-4\\frac{1}{5})(-\\frac{1}{3})$, (d) $(-\\frac{2}{3}) \\div \\frac{1}{4}$, (e) $1\\frac{3}{4} + (-5\\frac{1}{3})$, (f) $(-2\\frac{2}{3}) \\div (-1\\frac{1}{6})$.`,
+        question: `What are the exact results of (a), (b), and (f)?`,
+        options: [
+          `(a) $-\\frac{19}{24}$, (b) $4\\frac{5}{6}$, (f) $2\\frac{2}{7}$`,
+          `(a) $-\\frac{3}{11}$, (b) $2\\frac{1}{6}$, (f) $-2\\frac{2}{7}$`,
+          `(a) $-\\frac{19}{24}$, (b) $4\\frac{2}{5}$, (f) $3\\frac{1}{9}$`,
+          `(a) $-\\frac{13}{24}$, (b) $4\\frac{5}{6}$, (f) $2\\frac{2}{7}$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $-\\frac{16}{24} - \\frac{3}{24} = -\\frac{19}{24}$.`,
+          `(b) $3\\frac{3}{6} + 1\\frac{2}{6} = 4\\frac{5}{6}$.`,
+          `(c) $(-\\frac{21}{5})(-\\frac{1}{3}) = \\frac{7}{5} = 1\\frac{2}{5}$.`,
+          `(d) $(-\\frac{2}{3})(4) = -\\frac{8}{3} = -2\\frac{2}{3}$.`,
+          `(e) $1\\frac{9}{12} - 5\\frac{4}{12} = -3\\frac{7}{12}$.`,
+          `(f) $(-\\frac{8}{3}) \\div (-\\frac{7}{6}) = (-\\frac{8}{3})(-\\frac{6}{7}) = \\frac{16}{7} = 2\\frac{2}{7}$.`
+        ]
+      },
+      {
+        id: `3-118`, sec: `3.3.4`,
+        prompt: `Complete generic rectangle (d) with top labels $x$ and $+4$, and side labels $3x$ and $-2$.`,
+        question: `What equation gives its area as a product and as a sum?`,
+        options: [
+          `$(x + 4)(3x - 2) = 3x^2 + 10x - 8$`,
+          `$(x + 4)(3x - 2) = 3x^2 + 14x - 8$`,
+          `$(x + 4)(3x - 2) = 3x^2 - 10x - 8$`,
+          `$(x - 4)(3x + 2) = 3x^2 - 10x - 8$`
+        ],
+        ans: 0,
+        steps: [
+          `Four partial products: $x(3x) = 3x^2$, $4(3x) = 12x$, $x(-2) = -2x$, $4(-2) = -8$.`,
+          `Combine $x$-terms: $12x - 2x = 10x$.`,
+          `Equation: $(x + 4)(3x - 2) = 3x^2 + 10x - 8$.`
+        ]
+      },
+      {
+        id: `3-119`, sec: `3.3.4`,
+        prompt: `Simplify using only positive exponents: (a) $(3x^2y)(5x)$, (b) $(x^2y^3)(x^{-2}y^{-2})$, (c) $\\frac{x^3}{x^{-2}}$, (d) $(2x^{-1})^3$.`,
+        question: `Which list gives all four simplified expressions?`,
+        options: [
+          `$15x^3y,\\ y,\\ x^5,\\ \\frac{8}{x^3}$`,
+          `$15x^2y,\\ x^4y^5,\\ x,\\ \\frac{2}{x^3}$`,
+          `$8x^3y,\\ y,\\ x^5,\\ \\frac{6}{x^3}$`,
+          `$15x^3y,\\ 1,\\ x^5,\\ \\frac{8}{x^3}$`
+        ],
+        ans: 0,
+        steps: [
+          `(a) $3\\cdot 5 \\cdot x^{2+1}y = 15x^3y$.`,
+          `(b) $x^{2-2}y^{3-2} = x^0y^1 = y$.`,
+          `(c) $x^{3 - (-2)} = x^5$.`,
+          `(d) $2^3 x^{-3} = \\frac{8}{x^3}$.`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. TOPIC-SPECIFIC SELF-CHECK PRACTICE CARDS (15 CARDS ACROSS 5 TOPICS)
+    // =========================================================================
+    const TOPIC_PRACTICE = {
+      exponents: [
+        {
+          id: `tp-exp-1`,
+          title: `Power & Product Combo`,
+          prompt: `Simplify $(2a^3b)^3 \\cdot 3a^2b^{-1}$ using only positive exponents.`,
+          options: [`$24a^{11}b^2$`, `$6a^{11}b^2$`, `$24a^8b^2$`, `$24a^{11}b^4$`],
+          ans: 0,
+          steps: [
+            `Apply the outer power $3$: $2^3 (a^3)^3 b^3 = 8a^9b^3$.`,
+            `Multiply by $3a^2b^{-1}$: $(8\\cdot 3) a^{9+2} b^{3 + (-1)} = 24a^{11}b^2$.`
+          ]
+        },
+        {
+          id: `tp-exp-2`,
+          title: `Zero & Negative Exponents`,
+          prompt: `Rewrite $\\frac{12x^0y^{-3}}{3x^{-2}}$ without zero or negative exponents.`,
+          options: [`$\\frac{4x^2}{y^3}$`, `$\\frac{4}{x^2y^3}$`, `$4x^2y^3$`, `$\\frac{9x^2}{y^3}$`],
+          ans: 0,
+          steps: [
+            `$x^0 = 1$ and $\\frac{12}{3} = 4$.`,
+            `$y^{-3}$ moves to the denominator as $y^3$; $x^{-2}$ moves to the numerator as $x^2$.`,
+            `Result: $\\frac{4x^2}{y^3}$.`
+          ]
+        },
+        {
+          id: `tp-exp-3`,
+          title: `Fractional Exponents`,
+          prompt: `Simplify $(16x^{\\frac{3}{2}})^{\\frac{1}{2}} \\cdot x^{\\frac{5}{4}}$.`,
+          options: [`$4x^2$`, `$8x^2$`, `$4x^{\\frac{7}{4}}$`, `$16x^2$`],
+          ans: 0,
+          steps: [
+            `Take $\\frac{1}{2}$ power of $16$ (square root): $16^{1/2} = 4$.`,
+            `Multiply exponents: $(x^{3/2})^{1/2} = x^{3/4}$.`,
+            `Add exponents: $4x^{3/4} \\cdot x^{5/4} = 4x^{8/4} = 4x^2$.`
+          ]
+        }
+      ],
+      tiles: [
+        {
+          id: `tp-tile-1`,
+          title: `Distributing a Negative`,
+          prompt: `Solve $7x - (2x - 5) = 25$ for $x$.`,
+          options: [`$x = 4$`, `$x = 6$`, `$x = \\frac{20}{9}$`, `$x = 3$`],
+          ans: 0,
+          steps: [
+            `Distribute $-1$ (flip all tiles inside the subtraction region): $7x - 2x + 5 = 25$.`,
+            `Combine like terms: $5x + 5 = 25 \\implies 5x = 20 \\implies x = 4$.`
+          ]
+        },
+        {
+          id: `tp-tile-2`,
+          title: `Variables on Both Sides`,
+          prompt: `Solve $4x + 9 = 2x - 7$ using balanced Equation Mat moves.`,
+          options: [`$x = -8$`, `$x = 1$`, `$x = -1$`, `$x = 8$`],
+          ans: 0,
+          steps: [
+            `Remove $2x$ from both sides: $2x + 9 = -7$.`,
+            `Add $-9$ to both sides: $2x = -16 \\implies x = -8$.`
+          ]
+        },
+        {
+          id: `tp-tile-3`,
+          title: `Proportion Clearing`,
+          prompt: `Solve $\\frac{x + 2}{4} = \\frac{5}{2}$ for $x$.`,
+          options: [`$x = 8$`, `$x = 10$`, `$x = 12$`, `$x = 3$`],
+          ans: 0,
+          steps: [
+            `Multiply both sides by $4$: $x + 2 = 4\\cdot\\frac{5}{2} = 10$.`,
+            `Subtract $2$: $x = 8$.`
+          ]
+        }
+      ],
+      area: [
+        {
+          id: `tp-area-1`,
+          title: `2×2 Binomial Multiplication`,
+          prompt: `Use a generic rectangle to expand $(3x - 4)(2x + 5)$.`,
+          options: [`$6x^2 + 7x - 20$`, `$6x^2 - 7x - 20$`, `$6x^2 + 23x - 20$`, `$5x^2 + 7x - 20$`],
+          ans: 0,
+          steps: [
+            `Four cells: $3x(2x)=6x^2$, $3x(5)=15x$, $-4(2x)=-8x$, $-4(5)=-20$.`,
+            `Combine diagonal $x$-terms: $15x - 8x = 7x$.`,
+            `Sum: $6x^2 + 7x - 20$.`
+          ]
+        },
+        {
+          id: `tp-area-2`,
+          title: `Finding Missing Dimensions`,
+          prompt: `A 2&times;2 generic rectangle has cells $3x^2, -12x, 2x, -8$. What is its Area as a Product?`,
+          options: [`$(3x + 2)(x - 4)$`, `$(3x - 2)(x + 4)$`, `$(3x + 4)(x - 2)$`, `$(x + 2)(3x - 4)$`],
+          ans: 0,
+          steps: [
+            `Factor the top row ($3x^2, -12x$): common factor $3x$? No, $3x$ and $2x$ share $x$ vertically, while $3x^2$ and $-12x$ share $3x$ horizontally.`,
+            `Row factors: $3x$ and $+2$. Column factors: $x$ and $-4$.`,
+            `Check: $(3x + 2)(x - 4) = 3x^2 - 12x + 2x - 8$.`
+          ]
+        },
+        {
+          id: `tp-area-3`,
+          title: `2×3 Trinomial Product`,
+          prompt: `Expand $(x + 2)(x^2 - 3x + 4)$ using a 2&times;3 generic rectangle.`,
+          options: [`$x^3 - x^2 - 2x + 8$`, `$x^3 + 5x^2 - 2x + 8$`, `$x^3 - x^2 + 10x + 8$`, `$x^3 - 3x^2 + 4x + 8$`],
+          ans: 0,
+          steps: [
+            `Row $x$: $x^3, -3x^2, +4x$.`,
+            `Row $+2$: $+2x^2, -6x, +8$.`,
+            `Combine like terms: $x^3 + (-3+2)x^2 + (4-6)x + 8 = x^3 - x^2 - 2x + 8$.`
+          ]
+        }
+      ],
+      abs: [
+        {
+          id: `tp-abs-1`,
+          title: `Two-Solution Case Split`,
+          prompt: `Solve $|4x - 3| = 13$ for all values of $x$.`,
+          options: [`$x = 4$ or $x = -2.5$`, `$x = 4$ or $x = -4$`, `$x = 2.5$ or $x = -4$`, `$x = 4$ only`],
+          ans: 0,
+          steps: [
+            `Positive case: $4x - 3 = 13 \\implies 4x = 16 \\implies x = 4$.`,
+            `Negative case: $4x - 3 = -13 \\implies 4x = -10 \\implies x = -2.5$.`
+          ]
+        },
+        {
+          id: `tp-abs-2`,
+          title: `Isolate Before Splitting`,
+          prompt: `Solve $2|x + 5| - 4 = 10$.`,
+          options: [`$x = 2$ or $x = -12$`, `$x = 5$ or $x = -15$`, `$x = 2$ only`, `No solution`],
+          ans: 0,
+          steps: [
+            `Isolate the absolute value bars first: $2|x + 5| = 14 \\implies |x + 5| = 7$.`,
+            `Split: $x + 5 = 7 \\implies x = 2$, or $x + 5 = -7 \\implies x = -12$.`
+          ]
+        },
+        {
+          id: `tp-abs-3`,
+          title: `Rewriting to y = mx + b`,
+          prompt: `Solve $5x + 4y = 20$ for $y$.`,
+          options: [`$y = -\\frac{5}{4}x + 5$`, `$y = \\frac{5}{4}x + 5$`, `$y = -5x + 20$`, `$y = -\\frac{4}{5}x + 5$`],
+          ans: 0,
+          steps: [
+            `Subtract $5x$: $4y = -5x + 20$.`,
+            `Divide every term by $4$: $y = -\\frac{5}{4}x + 5$.`
+          ]
+        }
+      ],
+      cp3: [
+        {
+          id: `tp-cp3-1`,
+          title: `Signed Fraction Addition`,
+          prompt: `Compute $-\\frac{5}{6} + \\frac{3}{4}$.`,
+          options: [`$-\\frac{1}{12}$`, `$-\\frac{2}{2}$`, `$\\frac{1}{12}$`, `$-\\frac{19}{12}$`],
+          ans: 0,
+          steps: [
+            `Common denominator is $12$: $-\\frac{5}{6} = -\\frac{10}{12}$ and $\\frac{3}{4} = \\frac{9}{12}$.`,
+            `Combine numerators: $\\frac{-10 + 9}{12} = -\\frac{1}{12}$.`
+          ]
+        },
+        {
+          id: `tp-cp3-2`,
+          title: `Multiplying Mixed Numbers`,
+          prompt: `Compute $(-2\\frac{1}{4})(1\\frac{1}{3})$.`,
+          options: [`$-3$`, `$-2\\frac{1}{12}$`, `$3$`, `$-\\frac{9}{12}$`],
+          ans: 0,
+          steps: [
+            `Convert to improper fractions: $-2\\frac{1}{4} = -\\frac{9}{4}$ and $1\\frac{1}{3} = \\frac{4}{3}$.`,
+            `Multiply and simplify: $(-\\frac{9}{4})(\\frac{4}{3}) = -\\frac{36}{12} = -3$.`
+          ]
+        },
+        {
+          id: `tp-cp3-3`,
+          title: `Dividing Signed Fractions`,
+          prompt: `Compute $-3\\frac{1}{2} \\div (-\\frac{7}{8})$.`,
+          options: [`$4$`, `$-4$`, `$\\frac{49}{16}$`, `$2\\frac{1}{4}$`],
+          ans: 0,
+          steps: [
+            `Convert $-3\\frac{1}{2} = -\\frac{7}{2}$.`,
+            `Multiply by reciprocal of $-\\frac{7}{8}$: $(-\\frac{7}{2})(-\\frac{8}{7}) = \\frac{56}{14} = 4$.`
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT (notebookAppApi WITH SAFE FALLBACK)
+    // =========================================================================
+    let appState = {
+      rpAnswers: {},    // { '3-6': selectedOptionIndex }
+      topicAnswers: {}, // { 'tp-exp-1': selectedOptionIndex }
+      tileStep: 0
+    };
+
+    const RECT_PRESETS = {
+      '2x2_a': {
+        cols: [`2x`, `5`],
+        rows: [`x`, `6`],
+        cells: [
+          [`2x^2`, `2x · x`], [`5x`, `5 · x`],
+          [`12x`, `2x · 6`], [`30`, `5 · 6`]
+        ],
+        product: `(2x + 5)(x + 6)`,
+        sum: `2x^2 + 17x + 30`,
+        note: `Combine $12x + 5x = 17x$.`
+      },
+      '2x2_b': {
+        cols: [`x`, `4`],
+        rows: [`3x`, `-2`],
+        cells: [
+          [`3x^2`, `x · 3x`], [`12x`, `4 · 3x`],
+          [`-2x`, `x · (-2)`], [`-8`, `4 · (-2)`]
+        ],
+        product: `(x + 4)(3x - 2)`,
+        sum: `3x^2 + 10x - 8`,
+        note: `Combine $12x + (-2x) = 10x$.`
+      },
+      '2x2_c': {
+        cols: [`x`, `5`],
+        rows: [`2x`, `3`],
+        cells: [
+          [`2x^2`, `x · 2x`], [`10x`, `5 · 2x`],
+          [`3x`, `x · 3`], [`15`, `5 · 3`]
+        ],
+        product: `(2x + 3)(x + 5)`,
+        sum: `2x^2 + 13x + 15`,
+        note: `Combine $10x + 3x = 13x$.`
+      },
+      '2x3_a': {
+        cols: [`x^2`, `3x`, `5`],
+        rows: [`x^2`, `-2`],
+        cells: [
+          [`x^4`, `x^2 · x^2`], [`3x^3`, `3x · x^2`], [`5x^2`, `5 · x^2`],
+          [`-2x^2`, `x^2 · (-2)`], [`-6x`, `3x · (-2)`], [`-10`, `5 · (-2)`]
+        ],
+        product: `(x^2 - 2)(x^2 + 3x + 5)`,
+        sum: `x^4 + 3x^3 + 3x^2 - 6x - 10`,
+        note: `Combine $5x^2 + (-2x^2) = 3x^2$.`
+      },
+      '2x3_b': {
+        cols: [`3x`, `5y`, `-2`],
+        rows: [`y`, `-4`],
+        cells: [
+          [`3xy`, `3x · y`], [`5y^2`, `5y · y`], [`-2y`, `-2 · y`],
+          [`-12x`, `3x · (-4)`], [`-20y`, `5y · (-4)`], [`8`, `-2 · (-4)`]
+        ],
+        product: `(y - 4)(3x + 5y - 2)`,
+        sum: `3xy + 5y^2 - 12x - 22y + 8`,
+        note: `Combine $-2y + (-20y) = -22y$.`
+      }
+    };
+
+    const TILE_MAT_STEPS = [
+      {
+        title: `Original Equation: 3 + 2x − (x + 1) = 3x − 6`,
+        leftPlus: [`+1`, `+1`, `+1`, `+x`, `+x`],
+        leftMinus: [`+x`, `+1`],
+        rightPlus: [`+x`, `+x`, `+x`, `-1`, `-1`, `-1`, `-1`, `-1`, `-1`],
+        rightMinus: [],
+        explain: `Start by placing $(x + 1)$ inside the Left subtraction zone (representing $-(x + 1)$).`
+      },
+      {
+        title: `Move 1: Flip tiles from the Left subtraction zone to the addition zone`,
+        leftPlus: [`+1`, `+1`, `+1`, `+x`, `+x`, `-x`, `-1`],
+        leftMinus: [],
+        rightPlus: [`+x`, `+x`, `+x`, `-1`, `-1`, `-1`, `-1`, `-1`, `-1`],
+        rightMinus: [],
+        explain: `Flipping $+x$ and $+1$ out of the subtraction region turns them into $-x$ and $-1$: $3 + 2x - x - 1 = 3x - 6$.`
+      },
+      {
+        title: `Move 2: Remove Zero Pairs (+x/−x and +1/−1) on the Left`,
+        leftPlus: [`+x`, `+1`, `+1`],
+        leftMinus: [],
+        rightPlus: [`+x`, `+x`, `+x`, `-1`, `-1`, `-1`, `-1`, `-1`, `-1`],
+        rightMinus: [],
+        explain: `One $+x$ and $-x$ cancel ($0$), and one $+1$ and $-1$ cancel ($0$). Simplified equation: $x + 2 = 3x - 6$.`
+      },
+      {
+        title: `Move 3: Remove one +x tile from both sides, then add +6 units to both sides`,
+        leftPlus: [`+1`, `+1`, `+1`, `+1`, `+1`, `+1`, `+1`, `+1`],
+        leftMinus: [],
+        rightPlus: [`+x`, `+x`],
+        rightMinus: [],
+        explain: `Removing $x$ from both sides and adding $+6$ cancels the six $-1$ tiles on the right: $8 = 2x$.`
+      },
+      {
+        title: `Move 4: Divide both sides into 2 equal groups`,
+        leftPlus: [`+1`, `+1`, `+1`, `+1`],
+        leftMinus: [],
+        rightPlus: [`+x`],
+        rightMinus: [],
+        explain: `Splitting $8$ units equally between $2$ $x$-tiles gives $4 = x$, so $x = 4$.`
+      }
+    ];
+
+    // =========================================================================
+    // 4. RENDERING & INTERACTION HELPERS (HOISTED FUNCTIONS)
+    // =========================================================================
+    function renderMathIn(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(el, {
+        delimiters: [
+          { left: `$$`, right: `$$`, display: true },
+          { left: `$`, right: `$`, display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    function setActiveNav(linkEl) {
+      const links = document.querySelectorAll(`.top-nav .nav-link`);
+      links.forEach(function (a) { a.classList.remove(`active`); });
+      if (linkEl) linkEl.classList.add(`active`);
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // ignore storage errors in preview
+        }
+      }
+    }
+
+    function updateKPIs() {
+      const totalRP = REVIEW_PROBLEMS.length;
+      let rpAnswered = 0;
+      let rpCorrect = 0;
+      REVIEW_PROBLEMS.forEach(function (p) {
+        if (Object.prototype.hasOwnProperty.call(appState.rpAnswers, p.id)) {
+          rpAnswered++;
+          if (appState.rpAnswers[p.id] === p.ans) rpCorrect++;
+        }
+      });
+
+      let topicTotal = 0;
+      let topicAnswered = 0;
+      let topicCorrect = 0;
+      Object.keys(TOPIC_PRACTICE).forEach(function (cat) {
+        TOPIC_PRACTICE[cat].forEach(function (item) {
+          topicTotal++;
+          if (Object.prototype.hasOwnProperty.call(appState.topicAnswers, item.id)) {
+            topicAnswered++;
+            if (appState.topicAnswers[item.id] === item.ans) topicCorrect++;
+          }
+        });
+      });
+
+      const totalAnswered = rpAnswered + topicAnswered;
+      const totalCorrect = rpCorrect + topicCorrect;
+      const pct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      const elRp = document.getElementById(`kpi-rp-count`);
+      if (elRp) elRp.textContent = `${rpAnswered} / ${totalRP}`;
+
+      const elAcc = document.getElementById(`kpi-accuracy`);
+      if (elAcc) elAcc.textContent = `${pct}%`;
+
+      const elAccSub = document.getElementById(`kpi-accuracy-sub`);
+      if (elAccSub) {
+        elAccSub.textContent = totalAnswered > 0
+          ? `${totalCorrect} correct out of ${totalAnswered} attempted`
+          : `Answer any question to track score`;
+      }
+
+      const elTopic = document.getElementById(`kpi-topic-count`);
+      if (elTopic) elTopic.textContent = `${topicAnswered} / ${topicTotal}`;
+    }
+
+    function renderReviewProblems() {
+      const container = document.getElementById(`problems-container`);
+      if (!container) return;
+
+      const lessonFilterEl = document.getElementById(`filter-lesson`);
+      const statusFilterEl = document.getElementById(`filter-status`);
+      const searchEl = document.getElementById(`search-problem`);
+
+      const lessonVal = lessonFilterEl ? lessonFilterEl.value : `all`;
+      const statusVal = statusFilterEl ? statusFilterEl.value : `all`;
+      const searchVal = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+      const filtered = REVIEW_PROBLEMS.filter(function (p) {
+        if (lessonVal !== `all` && p.sec !== lessonVal) return false;
+        const hasAns = Object.prototype.hasOwnProperty.call(appState.rpAnswers, p.id);
+        const isCorrect = hasAns && appState.rpAnswers[p.id] === p.ans;
+        if (statusVal === `unanswered` && hasAns) return false;
+        if (statusVal === `correct` && !isCorrect) return false;
+        if (statusVal === `wrong` && (!hasAns || isCorrect)) return false;
+        if (searchVal) {
+          const idMatch = p.id.toLowerCase().includes(searchVal);
+          const numOnly = p.id.replace(`3-`, ``);
+          if (!idMatch && !numOnly.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      const chip = document.getElementById(`rp-showing-chip`);
+      if (chip) chip.textContent = `Showing ${filtered.length} of ${REVIEW_PROBLEMS.length} problems`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state"><p>No Review/Preview problems match your current filters.</p><button type="button" class="btn btn-primary" onclick="clearReviewFilters()">Show All Problems</button></div>`;
+        return;
+      }
+
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+      filtered.forEach(function (p) {
+        const hasAns = Object.prototype.hasOwnProperty.call(appState.rpAnswers, p.id);
+        const chosen = hasAns ? appState.rpAnswers[p.id] : -1;
+        const isCorrect = hasAns && chosen === p.ans;
+        const cardState = !hasAns ? `unanswered` : (isCorrect ? `correct` : `wrong`);
+        const statusChip = !hasAns
+          ? `<span class="chip">Not Checked</span>`
+          : (isCorrect ? `<span class="chip" data-status="ok">Correct</span>` : `<span class="chip" data-status="alert">Try Again / Review</span>`);
+
+        const optionsHtml = p.options.map(function (opt, idx) {
+          let cls = `mc-option`;
+          if (hasAns) {
+            if (idx === chosen && isCorrect) cls += ` selected-correct`;
+            else if (idx === chosen && !isCorrect) cls += ` selected-wrong`;
+            else if (idx === p.ans) cls += ` reveal-correct`;
+          }
+          return `<button type="button" class="${cls}" onclick="selectReviewAnswer('${p.id}', ${idx})"><span class="mc-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+        }).join(``);
+
+        const stepsHtml = p.steps.map(function (st) { return `<li>${st}</li>`; }).join(``);
+        const fbClass = !hasAns ? `feedback-banner` : (isCorrect ? `feedback-banner visible is-correct` : `feedback-banner visible is-wrong`);
+        const fbText = !hasAns ? `` : (isCorrect
+          ? `Correct! Great work on Problem ${p.id}. Review the full steps below to confirm all parts.`
+          : `Not quite — you selected ${letters[chosen]}, while ${letters[p.ans]} is correct. Check the step-by-step solution below.`);
+
+        html += `
+          <article class="problem-card" id="prob-${p.id}" data-state="${cardState}">
+            <div class="problem-top">
+              <div class="problem-id-group">
+                <span class="problem-badge">Problem ${p.id}</span>
+                <span class="section-tag">Section ${p.sec}</span>
+              </div>
+              ${statusChip}
+            </div>
+            <div class="problem-prompt">${p.prompt}</div>
+            <div class="problem-question">${p.question}</div>
+            <div class="mc-grid">${optionsHtml}</div>
+            <div class="${fbClass}">${fbText}</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ghost" onclick="toggleSolution('sol-${p.id}', this)">${hasAns ? `Hide Step-by-Step Solution` : `Show Step-by-Step Solution`}</button>
+            </div>
+            <div class="solution-box ${hasAns ? `visible` : ``}" id="sol-${p.id}">
+              <h4 class="solution-heading">Step-by-Step Solution</h4>
+              <ol class="step-list">${stepsHtml}</ol>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      renderMathIn(container);
+    }
+
+    function selectReviewAnswer(probId, optIdx) {
+      appState.rpAnswers[probId] = optIdx;
+      saveState();
+      updateKPIs();
+      renderReviewProblems();
+    }
+
+    function toggleSolution(solId, btn) {
+      const box = document.getElementById(solId);
+      if (!box) return;
+      const isVis = box.classList.toggle(`visible`);
+      if (btn) btn.textContent = isVis ? `Hide Step-by-Step Solution` : `Show Step-by-Step Solution`;
+    }
+
+    function applyReviewFilters() {
+      renderReviewProblems();
+    }
+
+    function clearReviewFilters() {
+      const l = document.getElementById(`filter-lesson`);
+      const s = document.getElementById(`filter-status`);
+      const q = document.getElementById(`search-problem`);
+      if (l) l.value = `all`;
+      if (s) s.value = `all`;
+      if (q) q.value = ``;
+      renderReviewProblems();
+    }
+
+    function renderTopicPracticeGroup(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const letters = [`A`, `B`, `C`, `D`];
+      let html = ``;
+      items.forEach(function (item) {
+        const hasAns = Object.prototype.hasOwnProperty.call(appState.topicAnswers, item.id);
+        const chosen = hasAns ? appState.topicAnswers[item.id] : -1;
+        const isCorrect = hasAns && chosen === item.ans;
+        const state = !hasAns ? `unanswered` : (isCorrect ? `correct` : `wrong`);
+
+        const optsHtml = item.options.map(function (opt, idx) {
+          let cls = `mc-option`;
+          if (hasAns) {
+            if (idx === chosen && isCorrect) cls += ` selected-correct`;
+            else if (idx === chosen && !isCorrect) cls += ` selected-wrong`;
+            else if (idx === item.ans) cls += ` reveal-correct`;
+          }
+          return `<button type="button" class="${cls}" onclick="selectTopicAnswer('${containerId}', '${item.id}', ${idx})"><span class="mc-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+        }).join(``);
+
+        const stepsHtml = item.steps.map(function (st) { return `<li>${st}</li>`; }).join(``);
+        const fbClass = !hasAns ? `feedback-banner` : (isCorrect ? `feedback-banner visible is-correct` : `feedback-banner visible is-wrong`);
+        const fbText = !hasAns ? `` : (isCorrect ? `Correct! Well done.` : `Incorrect — review the steps below.`);
+
+        html += `
+          <article class="practice-card" data-state="${state}">
+            <div class="problem-top">
+              <strong>${item.title}</strong>
+              ${hasAns ? (isCorrect ? `<span class="chip" data-status="ok">Mastered</span>` : `<span class="chip" data-status="alert">Review</span>`) : `<span class="chip">Self-Check</span>`}
+            </div>
+            <div class="problem-prompt">${item.prompt}</div>
+            <div class="mc-grid">${optsHtml}</div>
+            <div class="${fbClass}">${fbText}</div>
+            <div class="solution-box ${hasAns ? `visible` : ``}">
+              <h4 class="solution-heading">Guided Steps</h4>
+              <ol class="step-list">${stepsHtml}</ol>
+            </div>
+          </article>
+        `;
+      });
+      container.innerHTML = html;
+      renderMathIn(container);
+    }
+
+    function selectTopicAnswer(containerId, itemId, idx) {
+      appState.topicAnswers[itemId] = idx;
+      saveState();
+      updateKPIs();
+      renderAllTopicPractice();
+    }
+
+    function renderAllTopicPractice() {
+      renderTopicPracticeGroup(`practice-exponents`, TOPIC_PRACTICE.exponents);
+      renderTopicPracticeGroup(`practice-tiles`, TOPIC_PRACTICE.tiles);
+      renderTopicPracticeGroup(`practice-area`, TOPIC_PRACTICE.area);
+      renderTopicPracticeGroup(`practice-abs`, TOPIC_PRACTICE.abs);
+      renderTopicPracticeGroup(`practice-cp3`, TOPIC_PRACTICE.cp3);
+    }
+
+    // Interactive Exponent Sandbox
+    function updateExponentLab() {
+      const modeEl = document.getElementById(`exp-mode`);
+      const cEl = document.getElementById(`exp-c`);
+      const aEl = document.getElementById(`exp-a`);
+      const bEl = document.getElementById(`exp-b`);
+      const outEl = document.getElementById(`exp-lab-output`);
+      if (!modeEl || !cEl || !aEl || !bEl || !outEl) return;
+
+      const mode = modeEl.value;
+      const c = parseInt(cEl.value, 10) || 1;
+      const a = parseInt(aEl.value, 10) || 0;
+      const b = parseInt(bEl.value, 10) || 0;
+
+      let latex = ``;
+      if (mode === `product`) {
+        const res = a + b;
+        const pos = res < 0 ? `= \\frac{${c}}{x^{${Math.abs(res)}}}` : (res === 0 ? `= ${c}` : ``);
+        latex = `<strong>Product Rule:</strong> $(${c}x^{${a}})(x^{${b}}) = ${c}x^{${a} + (${b})} = ${c}x^{${res}}$ ${pos ? `$${pos}$` : ``}`;
+      } else if (mode === `quotient`) {
+        const res = a - b;
+        const pos = res < 0 ? `= \\frac{${c}}{x^{${Math.abs(res)}}}` : (res === 0 ? `= ${c}` : ``);
+        latex = `<strong>Quotient Rule:</strong> $\\dfrac{${c}x^{${a}}}{x^{${b}}} = ${c}x^{${a} - (${b})} = ${c}x^{${res}}$ ${pos ? `$${pos}$` : ``}`;
+      } else {
+        const expOut = a * b;
+        const coefOut = b >= 0 ? Math.pow(c, b) : `\\frac{1}{${Math.pow(c, Math.abs(b))}}`;
+        latex = `<strong>Power Rule:</strong> $(${c}x^{${a}})^{${b}} = (${c})^{${b}} \\cdot x^{${a}\\cdot(${b})} = ${coefOut}x^{${expOut}}$`;
+      }
+      outEl.innerHTML = latex;
+      renderMathIn(outEl);
+    }
+
+    // Interactive Algebra Tile Mat
+    function renderTilePieces(arr) {
+      if (!arr || arr.length === 0) return `<span style="color: var(--on-surface-variant); font-size: 0.9rem;">(empty)</span>`;
+      return arr.map(function (t) {
+        let cls = `tile-piece `;
+        if (t === `+x`) cls += `tile-x-pos`;
+        else if (t === `-x`) cls += `tile-x-neg`;
+        else if (t === `+1`) cls += `tile-unit-pos`;
+        else cls += `tile-unit-neg`;
+        return `<span class="${cls}">${t}</span>`;
+      }).join(``);
+    }
+
+    function renderTileMat() {
+      const board = document.getElementById(`tile-mat-board`);
+      const expEl = document.getElementById(`tile-mat-explanation`);
+      const chip = document.getElementById(`tile-step-chip`);
+      if (!board || !expEl || !chip) return;
+
+      const step = TILE_MAT_STEPS[appState.tileStep] || TILE_MAT_STEPS[0];
+      chip.textContent = `Step ${appState.tileStep + 1} of ${TILE_MAT_STEPS.length}`;
+
+      board.innerHTML = `
+        <div class="mat-side">
+          <div class="mat-side-label">Left Side of Equation</div>
+          <div class="mat-region plus-zone"><span class="zone-tag">(+)</span>${renderTilePieces(step.leftPlus)}</div>
+          <div class="mat-region minus-zone"><span class="zone-tag">(&minus;)</span>${renderTilePieces(step.leftMinus)}</div>
+        </div>
+        <div class="mat-side">
+          <div class="mat-side-label">Right Side of Equation</div>
+          <div class="mat-region plus-zone"><span class="zone-tag">(+)</span>${renderTilePieces(step.rightPlus)}</div>
+          <div class="mat-region minus-zone"><span class="zone-tag">(&minus;)</span>${renderTilePieces(step.rightMinus)}</div>
+        </div>
+      `;
+
+      expEl.innerHTML = `<strong>${step.title}</strong><br>${step.explain}`;
+      renderMathIn(expEl);
+    }
+
+    function stepTileMat(delta) {
+      const next = appState.tileStep + delta;
+      if (next < 0) appState.tileStep = 0;
+      else if (next >= TILE_MAT_STEPS.length) appState.tileStep = TILE_MAT_STEPS.length - 1;
+      else appState.tileStep = next;
+      saveState();
+      renderTileMat();
+    }
+
+    // Interactive Generic Rectangle Visual
+    function loadRectPreset() {
+      const sel = document.getElementById(`rect-preset`);
+      const gridWrap = document.getElementById(`rect-visual-grid`);
+      const sumOut = document.getElementById(`rect-summary-output`);
+      if (!sel || !gridWrap || !sumOut) return;
+
+      const data = RECT_PRESETS[sel.value] || RECT_PRESETS[`2x2_a`];
+      const nCols = data.cols.length;
+
+      let tableHtml = `<table class="generic-rect-table"><thead><tr><th></th>`;
+      data.cols.forEach(function (c) {
+        tableHtml += `<th class="rect-header-cell">$${c}$</th>`;
+      });
+      tableHtml += `</tr></thead><tbody>`;
+
+      data.rows.forEach(function (r, rIdx) {
+        tableHtml += `<tr><th class="rect-header-cell">$${r}$</th>`;
+        for (let cIdx = 0; cIdx < nCols; cIdx++) {
+          const cell = data.cells[rIdx * nCols + cIdx];
+          tableHtml += `<td class="rect-cell">$${cell[0]}$<small>${cell[1]}</small></td>`;
+        }
+        tableHtml += `</tr>`;
+      });
+      tableHtml += `</tbody></table>`;
+
+      gridWrap.innerHTML = tableHtml;
+      sumOut.innerHTML = `<strong>Area as a Product = Area as a Sum:</strong> $${data.product} = ${data.sum}$<br><span>${data.note}</span>`;
+      renderMathIn(gridWrap);
+      renderMathIn(sumOut);
+    }
+
+    // Interactive Absolute Value Case Splitter
+    function updateAbsLab() {
+      const aEl = document.getElementById(`abs-a`);
+      const bEl = document.getElementById(`abs-b`);
+      const cEl = document.getElementById(`abs-c`);
+      const outEl = document.getElementById(`abs-lab-output`);
+      if (!aEl || !bEl || !cEl || !outEl) return;
+
+      const a = parseFloat(aEl.value);
+      const b = parseFloat(bEl.value);
+      const c = parseFloat(cEl.value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+        outEl.innerHTML = `Enter a nonzero coefficient $a$ along with constants $b$ and $c$.`;
+        renderMathIn(outEl);
+        return;
+      }
+
+      const bStr = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
+      if (c < 0) {
+        outEl.innerHTML = `<strong>Equation:</strong> $|${a}x ${bStr}| = ${c}$<br><strong>Result:</strong> <span style="color: var(--error); font-weight: 700;">No solution</span> — an absolute value distance can never be negative.`;
+      } else if (c === 0) {
+        const sol = (-b / a);
+        const solFmt = Number.isInteger(sol) ? sol : sol.toFixed(2);
+        outEl.innerHTML = `<strong>Equation:</strong> $|${a}x ${bStr}| = 0$<br><strong>Single Case:</strong> $${a}x ${bStr} = 0 \\implies x = ${solFmt}$.`;
+      } else {
+        const s1 = (c - b) / a;
+        const s2 = (-c - b) / a;
+        const f1 = Number.isInteger(s1) ? s1 : s1.toFixed(2);
+        const f2 = Number.isInteger(s2) ? s2 : s2.toFixed(2);
+        outEl.innerHTML = `<strong>Equation:</strong> $|${a}x ${bStr}| = ${c}$<br><strong>Positive Case:</strong> $${a}x ${bStr} = ${c} \\implies x = ${f1}$<br><strong>Negative Case:</strong> $${a}x ${bStr} = -${c} \\implies x = ${f2}$`;
+      }
+      renderMathIn(outEl);
+    }
+
+    // Inline Two-Step Reset (No confirm() dialog)
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Reset`;
+        const hint = document.getElementById(`reset-hint`);
+        if (hint) hint.textContent = `This will clear all checked Review/Preview and Topic Practice answers.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset All Progress`;
+      const hint = document.getElementById(`reset-hint`);
+      if (hint) hint.textContent = `All progress cleared.`;
+      appState.rpAnswers = {};
+      appState.topicAnswers = {};
+      appState.tileStep = 0;
+      saveState();
+      updateKPIs();
+      renderReviewProblems();
+      renderAllTopicPractice();
+      renderTileMat();
+    }
+
+    // =========================================================================
+    // 5. BOOTSTRAP & STATE RESTORATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.rpAnswers) appState.rpAnswers = saved.rpAnswers;
+            if (saved.topicAnswers) appState.topicAnswers = saved.topicAnswers;
+            if (typeof saved.tileStep === 'number') appState.tileStep = saved.tileStep;
+          }
+        } catch (e) {
+          // fallback cleanly
+        }
+      }
+
+      updateKPIs();
+      renderReviewProblems();
+      renderAllTopicPractice();
+      updateExponentLab();
+      renderTileMat();
+      loadRectPreset();
+      updateAbsLab();
+      renderMathIn(document.body);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+    window.addEventListener(`load`, function () {
+      renderMathIn(document.body);
+    });
+  </script>
+</body>
+</html>
